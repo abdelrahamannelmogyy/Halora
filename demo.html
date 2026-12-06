@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halora demo (sample data)</title>
+<meta name="description" content="Halora live demo. Sample data only: no real customers, no real phone numbers, no real calls. Nothing is sent.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg">
+<style>
+/* Halora demo. One file, no network requests, sample data only. The look follows the real app: light aurora background, glass cards, sky and teal accents. */
+@font-face{font-family:"Inter";src:url("inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#1a2540;--ink2:#445069;--ink3:#7a879b;--line:rgba(26,37,64,.10);--glass:rgba(255,255,255,.66);--solid:#fff;
+  --sky:#0ea5e9;--sky-deep:#0284c7;--teal:#14b8a6;--violet:#8b5cf6;--amber:#d97706;--red:#dc2626;--green:#059669;
+  --r:16px;--shadow:0 10px 34px rgba(26,37,64,.08);--font:"Inter","Segoe UI",system-ui,sans-serif;--ar:"Segoe UI","Tahoma",system-ui,sans-serif;--mono:ui-monospace,Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:15px/1.55 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse at 15% 10%,rgba(14,165,233,.16),transparent 50%),radial-gradient(ellipse at 85% 5%,rgba(20,184,166,.14),transparent 45%),radial-gradient(ellipse at 55% 95%,rgba(139,92,246,.10),transparent 50%),linear-gradient(160deg,#f0f6ff,#eef5fb 30%,#f3f0fa 60%,#ecf8f6);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);background:rgba(255,255,255,.5);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand img{width:32px;height:32px}
+.brand small{font:700 10px var(--font);letter-spacing:.08em;color:var(--sky-deep);background:rgba(14,165,233,.12);padding:2px 6px;border-radius:5px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;color:var(--ink2);font-weight:600;font-size:14px}
+.nav:hover{background:rgba(14,165,233,.08);color:var(--ink)}
+.nav.on{background:linear-gradient(135deg,rgba(14,165,233,.16),rgba(20,184,166,.14));color:var(--ink)}
+.nav svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .n{margin-left:auto;font:700 11px var(--mono);background:rgba(26,37,64,.08);padding:1px 7px;border-radius:99px}
+.side .foot{margin-top:auto;display:grid;gap:8px;padding:8px}
+.side .foot a{font-size:13px;color:var(--sky-deep);font-weight:600;text-decoration:none}
+/* main */
+.main{min-width:0;padding:0 clamp(14px,3vw,30px) 60px}
+.demo-bar{position:sticky;top:0;z-index:30;margin:0 calc(-1*clamp(14px,3vw,30px)) 18px;padding:9px clamp(14px,3vw,30px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(245,243,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(139,92,246,.25);font-size:13.5px;color:#4c1d95}
+.demo-bar b{font-weight:700}.demo-bar .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font:700 12px var(--font);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.sim{background:rgba(139,92,246,.14);color:#6d28d9}.pill.ok{background:rgba(5,150,105,.13);color:#047857}.pill.warn{background:rgba(217,119,6,.14);color:#b45309}
+.pill.bad{background:rgba(220,38,38,.12);color:#b91c1c}.pill.info{background:rgba(14,165,233,.14);color:#0369a1}.pill.mute{background:rgba(26,37,64,.08);color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--solid);border-radius:11px;padding:8px 14px;font-weight:650;font-size:14px;text-decoration:none;color:var(--ink)}
+.btn.p{border:0;color:#fff;background:linear-gradient(135deg,var(--sky),var(--teal));box-shadow:0 4px 16px rgba(14,165,233,.3)}
+.btn.sm{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:default}
+.head{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin:6px 0 18px}
+h1{margin:0;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em;line-height:1.15}
+.sub{margin:4px 0 0;color:var(--ink2);max-width:70ch}
+h2{margin:0 0 10px;font-size:16px;letter-spacing:-.01em}
+.card{background:var(--glass);border:1px solid rgba(255,255,255,.7);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;backdrop-filter:blur(14px)}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi span{display:block;font-size:12.5px;font-weight:650;color:var(--ink3)}.kpi b{display:block;font:800 30px/1.15 var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi small{color:var(--ink3);font-size:12.5px}.kpi.hi{background:linear-gradient(135deg,#0284c7,#0f766e);color:#fff;border:0}.kpi.hi span,.kpi.hi small{color:rgba(255,255,255,.82)}
+.note{color:var(--ink3);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:12px;text-align:left;color:var(--ink3);font-weight:650;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}tr.click{cursor:pointer}tr.click:hover td{background:rgba(14,165,233,.06)}
+.tw{overflow-x:auto}.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px}.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+.funnel{display:grid;gap:10px}.frow{display:grid;grid-template-columns:130px 1fr 46px;gap:10px;align-items:center;font-size:14px}
+.fbar{height:22px;border-radius:7px;background:rgba(26,37,64,.07);overflow:hidden}.fbar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--sky),var(--teal));transition:width .6s}
+.frow b{font:700 14px var(--mono);text-align:right}
+/* live floor */
+.floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;min-height:120px}
+.call{border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:14px;background:var(--solid);padding:12px 14px;text-align:left;display:grid;gap:4px}.call.new,.anim{animation:rise .35s both}
+.call.talk{border-top-color:var(--teal)}.call .who{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700}
+.call .last{color:var(--ink2);font-size:13px;min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.call .meta{display:flex;justify-content:space-between;color:var(--ink3);font-size:12px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--solid)}
+.seg button{border:0;background:none;padding:7px 12px;font-weight:650;font-size:13px;color:var(--ink2)}.seg button.on{background:var(--ink);color:#fff}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(26,37,64,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);z-index:41;background:#f6f8fc;box-shadow:-20px 0 50px rgba(26,37,64,.2);transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}.drawer header{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.drawer header .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.drawer header h3{margin:0;font-size:19px}
+.drawer .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;line-height:1}
+.drawer .body{padding:18px 20px 30px;overflow:auto;display:grid;gap:10px;align-content:start}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.msg.agent{background:#dbeefa;border-color:#c5e3f6;justify-self:start}.msg.customer{justify-self:end}
+.msg .w{font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:2px}.msg .a{font-family:var(--ar);direction:rtl;font-size:16px;line-height:1.7}.msg .e{color:var(--ink2);font-size:13.5px;margin-top:2px}
+.tool{justify-self:center;font:600 12px var(--font);background:rgba(26,37,64,.08);color:var(--ink2);padding:4px 12px;border-radius:99px}
+.tool::before{content:"System: ";color:var(--ink3)}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}.checks li{display:flex;gap:8px;align-items:center}
+.checks li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* types */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:var(--solid);border-radius:99px;padding:7px 14px;font-weight:650;font-size:14px;color:var(--ink2)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.codes{display:flex;flex-wrap:wrap;gap:6px}.stage{display:grid;gap:10px;min-height:200px;align-content:start;background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:16px}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;opacity:.4;transition:opacity .4s}
+.steps li.on{opacity:1}.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);background:rgba(14,165,233,.14);color:var(--sky-deep)}
+.steps b{display:block}.steps span{color:var(--ink2);font-size:13.5px}
+.field{display:grid;gap:4px;font-size:12.5px;font-weight:650;color:var(--ink2)}
+.in{border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.meter{height:12px;border-radius:99px;background:rgba(26,37,64,.08);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--teal))}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.menu-btn{display:none}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:1fr}}
+@media (max-width:820px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:250px;z-index:50;transform:translateX(-105%);transition:transform .25s;background:#fff}.side.on{transform:none}
+  .menu-btn{display:inline-flex}.frow{grid-template-columns:96px 1fr 40px}}
+/* tour */
+.ht-spot{position:fixed;z-index:9999;border-radius:16px;box-shadow:0 0 0 9999px rgba(15,23,42,.62),0 0 0 3px #8b5cf6,0 0 28px 6px rgba(139,92,246,.4);pointer-events:none;transition:top .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1),height .55s cubic-bezier(.22,1,.36,1),opacity .3s}
+.ht-card{position:fixed;z-index:10000;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;box-shadow:0 20px 50px rgba(15,23,42,.3);transition:top .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1)}
+.ht-card.center{left:50%!important;top:50%!important;transform:translate(-50%,-50%)}
+.ht-k{font:700 11.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--sky-deep)}
+.ht-card h3{margin:6px 0;font-size:19px;line-height:1.25}.ht-card p{margin:0;color:var(--ink2)}
+.ht-bar{height:4px;border-radius:4px;background:rgba(26,37,64,.1);margin:12px 0 10px;overflow:hidden}.ht-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--violet))}
+.ht-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ht-row .sp{flex:1}.ht-n{font-size:12.5px;font-weight:600;color:var(--ink3)}
+@media (max-width:640px){.ht-card{left:12px!important;right:12px;width:auto;top:auto!important;bottom:16px!important;max-height:46vh;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><img src="logo.svg" alt="" width="32" height="32">Halora <small>DEMO</small></div>
+    <div id="navs"></div>
+    <div class="foot">
+      <button class="btn p sm" id="tourStart" type="button">Take the 2-minute tour</button>
+      <a href="index.html">About this project</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="demo-bar"><button class="btn sm menu-btn" id="menuBtn" type="button" aria-label="Open menu">Menu</button>
+      <span class="pill sim">Demo</span><span><b>Sample data only.</b> No real customers, numbers or calls. Nothing is sent or saved.</span>
+      <span class="sp"></span><button class="btn sm" id="resetBtn" type="button">Reset the demo</button></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Call details" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- sample data: every name, company and number below is invented for this demo ---------- */
+var TYPES={
+  collections:{t:"Collections",org:"Example Finance",goal:"Remind a customer about a payment that is due and agree a date to pay.",codes:["Promise to pay","Paid already","Asks for time","Disputes the amount","Do not call"]},
+  customer_service:{t:"Customer service",org:"Example Telecom",goal:"Follow up a complaint, open a ticket, or pass the caller to a person.",codes:["Solved","Ticket opened","Transferred to staff","Call back later"]},
+  sales:{t:"Sales and renewals",org:"Example Telecom",goal:"Offer a renewal or an upgrade and record the answer.",codes:["Accepted the offer","Interested","Not interested","Call back later"]},
+  appointments:{t:"Appointments",org:"Example Clinics",goal:"Confirm tomorrow's appointment, or move it to a free slot.",codes:["Confirmed","Rescheduled","Cancelled","No answer"]},
+  surveys:{t:"Surveys",org:"Example Clinics",goal:"Ask a short list of questions and save the answers.",codes:["Survey completed","Partly answered","Refused"]},
+  verification:{t:"Verification",org:"Example Finance",goal:"Check that the customer's details are still right and record what changed.",codes:["Details confirmed","Update requested","Wrong person"]}
+};
+var SCRIPTS={
+  promise:{type:"collections",out:"Promise to pay",tone:"ok",lines:[
+    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للتمويل. أكلم الأستاذة نورة؟","Peace be upon you. This is the automated assistant from Example Finance. Am I speaking with Ms Noura?"],
+    ["customer","إيه نعم، تفضل.","Yes, go ahead."],
+    ["tool","Looks up the account"],
+    ["agent","عندك قسط مستحق بمبلغ 450 ريال. متى يناسبك السداد؟","You have an instalment of 450 riyals due. When can you pay?"],
+    ["customer","أقدر أسدد يوم الخميس.","I can pay on Thursday."],
+    ["tool","Records the promise for Thursday"],
+    ["agent","تمام، سجلت وعد السداد ليوم الخميس. شكرًا لك.","Done. I recorded your promise to pay on Thursday. Thank you."],
+    ["tool","Records the outcome: Promise to pay"]]},
+  dnc:{type:"collections",out:"Do not call",tone:"bad",dnc:true,lines:[
+    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للتمويل. أكلم الأستاذ سالم؟","Peace be upon you. This is the automated assistant from Example Finance. Am I speaking with Mr Salem?"],
+    ["customer","لو سمحت لا تتصلون علي مرة ثانية.","Please do not call me again."],
+    ["agent","أبشر، ما راح نتصل عليك مرة ثانية. نعتذر عن الإزعاج.","Understood. We will not call you again. Sorry for the trouble."],
+    ["tool","Adds the number to the do-not-call list"],
+    ["tool","Records the outcome: Do not call"]]},
+  ticket:{type:"customer_service",out:"Transferred to staff",tone:"info",lines:[
+    ["agent","السلام عليكم، معك المساعد الآلي من اتصالات المثال. نتصل بخصوص بلاغك عن انقطاع الإنترنت. هل انحلت المشكلة؟","Peace be upon you. This is the automated assistant from Example Telecom. I am calling about your report of an internet cut. Is it solved?"],
+    ["customer","لا، للحين مقطوع. أبي أكلم موظف.","No, it is still down. I want to speak to a person."],
+    ["tool","Opens a ticket"],
+    ["agent","أبشر، فتحت لك بلاغ وبحولك الحين لموظف من الفريق.","Of course. I opened a ticket and I am passing you to a member of the team now."],
+    ["tool","Transfers the call to a person"],
+    ["tool","Records the outcome: Transferred to staff"]]},
+  offer:{type:"sales",out:"Accepted the offer",tone:"ok",lines:[
+    ["agent","السلام عليكم، معك المساعد الآلي من اتصالات المثال. عندنا عرض يناسب اشتراكك، تسمح لي دقيقة؟","Peace be upon you. This is the automated assistant from Example Telecom. We have an offer that fits your plan. Do you have a minute?"],
+    ["customer","إيه تفضل.","Yes, go ahead."],
+    ["agent","ترقية الباقة بنفس السعر لمدة ثلاث شهور. تحب نفعّلها؟","An upgrade at the same price for three months. Would you like it?"],
+    ["customer","موافق.","I agree."],
+    ["tool","Records the agreement"],
+    ["agent","تم التسجيل. شكرًا لوقتك، مع السلامة.","It is recorded. Thank you for your time. Goodbye."],
+    ["tool","Records the outcome: Accepted the offer"]]},
+  resched:{type:"appointments",out:"Rescheduled",tone:"ok",lines:[
+    ["agent","السلام عليكم، معك المساعد الآلي من عيادات المثال. عندك موعد أسنان بكرة الساعة 5 العصر. تأكد الحضور؟","Peace be upon you. This is the automated assistant from Example Clinics. You have a dental appointment tomorrow at 5 pm. Can you confirm?"],
+    ["customer","ما أقدر بكرة، ممكن يوم ثاني؟","I cannot come tomorrow. Is another day possible?"],
+    ["tool","Checks the free slots"],
+    ["agent","عندي الأحد 11 الصبح أو الاثنين 4 العصر. أيهم يناسبك؟","I have Sunday at 11 am or Monday at 4 pm. Which suits you?"],
+    ["customer","الأحد 11.","Sunday at 11."],
+    ["tool","Books the slot"],
+    ["agent","تم، موعدك الأحد الساعة 11 الصبح. نشوفك على خير.","Done. Your appointment is Sunday at 11 am. See you then."],
+    ["tool","Records the outcome: Rescheduled"]]},
+  survey:{type:"surveys",out:"Survey completed",tone:"ok",lines:[
+    ["agent","السلام عليكم، معك المساعد الآلي من عيادات المثال. عندنا استبيان من سؤالين عن زيارتك الأخيرة. من 1 إلى 5، كم تقيّم الخدمة؟","Peace be upon you. This is the automated assistant from Example Clinics. We have a two-question survey about your last visit. From 1 to 5, how do you rate the service?"],
+    ["customer","أربعة.","Four."],
+    ["agent","وهل تنصح غيرك بالعيادة؟","And would you recommend the clinic to others?"],
+    ["customer","إيه أكيد.","Yes, for sure."],
+    ["tool","Saves the two answers"],
+    ["agent","شكرًا لك على وقتك.","Thank you for your time."],
+    ["tool","Records the outcome: Survey completed"]]},
+  verify:{type:"verification",out:"Update requested",tone:"info",lines:[
+    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للتمويل. نتصل لتحديث بياناتك. هل عنوانك ما زال في الرياض؟","Peace be upon you. This is the automated assistant from Example Finance. I am calling to update your details. Is your address still in Riyadh?"],
+    ["customer","لا، انتقلت جدة.","No, I moved to Jeddah."],
+    ["tool","Records the change request"],
+    ["agent","سجلت طلب التحديث وبيراجعه الموظف. شكرًا لك.","I recorded the update request and a member of staff will review it. Thank you."],
+    ["tool","Records the outcome: Update requested"]]},
+  in_known:{type:"appointments",out:"Question answered",tone:"ok",lines:[
+    ["agent","هلا، معك المساعد الآلي من عيادات المثال. أكلم الأستاذة نورة؟","Hello. This is the automated assistant from Example Clinics. Am I speaking with Ms Noura?"],
+    ["customer","إيه. أبي أعرف موعدي متى.","Yes. I want to know when my appointment is."],
+    ["tool","Looks up the appointment"],
+    ["agent","موعدك بكرة الساعة 5 العصر في عيادة الأسنان.","Your appointment is tomorrow at 5 pm at the dental clinic."],
+    ["customer","شكرًا.","Thank you."],
+    ["tool","Records the outcome: Question answered"]]},
+  in_unknown:{type:"customer_service",out:"Transferred to staff",tone:"info",lines:[
+    ["agent","هلا، معك المساعد الآلي من عيادات المثال. رقمك غير مسجل عندنا، فما أقدر أعرض تفاصيل أي حساب. تحب أحولك لموظف؟","Hello. This is the automated assistant from Example Clinics. Your number is not on our records, so I cannot share any account details. Shall I pass you to a person?"],
+    ["customer","إيه لو سمحت.","Yes please."],
+    ["tool","Transfers the call to a person"],
+    ["tool","Records the outcome: Transferred to staff"]]}
+};
+var NOTALK={noanswer:["No answer","warn","Tries again later today"],busy:["Busy","warn","Tries again in 30 minutes"],voicemail:["Voicemail","mute","Hangs up, no message left"]};
+function seedState(){return {
+  queue:[
+    {id:"q1",name:"Noura A.",tail:"0101",type:"collections",why:"Instalment due 6 days ago",pri:92,path:"promise"},
+    {id:"q2",name:"Fahad M.",tail:"0102",type:"appointments",why:"Appointment tomorrow, not confirmed",pri:88,path:"resched"},
+    {id:"q3",name:"Reem K.",tail:"0103",type:"sales",why:"Plan ends in 5 days",pri:81,path:"offer"},
+    {id:"q4",name:"Salem H.",tail:"0104",type:"collections",why:"Broke a promise last week",pri:79,path:"dnc"},
+    {id:"q5",name:"Huda S.",tail:"0105",type:"customer_service",why:"Complaint open for 2 days",pri:74,path:"ticket"},
+    {id:"q6",name:"Majed R.",tail:"0106",type:"collections",why:"First reminder",pri:66,path:"noanswer"},
+    {id:"q7",name:"Lama T.",tail:"0107",type:"surveys",why:"Visited the clinic yesterday",pri:58,path:"survey"},
+    {id:"q8",name:"Yousef B.",tail:"0108",type:"verification",why:"Details not checked for 12 months",pri:52,path:"verify"},
+    {id:"q9",name:"Dana F.",tail:"0109",type:"sales",why:"Plan ends in 9 days",pri:47,path:"busy"},
+    {id:"q10",name:"Turki N.",tail:"0110",type:"collections",why:"Second reminder",pri:41,path:"voicemail"}],
+  held:[
+    {name:"Abeer D.",tail:"0121",why:"On the do-not-call list"},
+    {name:"Nasser W.",tail:"0122",why:"Already called today"},
+    {name:"Mona J.",tail:"0123",why:"Reached the weekly limit of attempts"}],
+  dnc:[{tail:"0121",name:"Abeer D.",why:"Asked during a call",by:"The agent",when:"Yesterday"},
+       {tail:"0131",name:"",why:"Added by hand",by:"A supervisor",when:"3 days ago"}],
+  active:[], done:[
+    {id:"d1",name:"Sara O.",tail:"0141",type:"appointments",path:"resched",out:"Confirmed",tone:"ok",time:"09:12",secs:41},
+    {id:"d2",name:"Khalid Z.",tail:"0142",type:"collections",path:"promise",out:"Promise to pay",tone:"ok",time:"09:20",secs:58},
+    {id:"d3",name:"Jana P.",tail:"0143",type:"surveys",path:"survey",out:"Survey completed",tone:"ok",time:"09:31",secs:47},
+    {id:"d4",name:"Omar L.",tail:"0144",type:"collections",path:"noanswer",out:"No answer",tone:"warn",time:"09:40",secs:0}],
+  running:false, speed:1, clock:[10,2], open:null, type:"collections"}}
+var S=seedState(), PAGE="overview", timers=[];
+
+/* ---------- small helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pill(t,tone){return '<span class="pill '+(tone||"mute")+'">'+esc(t)+'</span>'}
+function later(fn,ms){var t=setTimeout(function(){timers.splice(timers.indexOf(t),1);fn()},ms/S.speed);timers.push(t);return t}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2600)}
+function now(){var c=S.clock;return ("0"+c[0]).slice(-2)+":"+("0"+c[1]).slice(-2)}
+function tick(){S.clock[1]+=1;if(S.clock[1]>59){S.clock[1]=0;S.clock[0]++}}
+function blocked(tail){return S.dnc.some(function(d){return d.tail===tail})}
+var ICON={overview:'<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 12l2.5 2.5L16 10"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/>',calls:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/>',types:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',inbound:'<path d="M20 4l-7 7M13 5v6h6"/><path d="M5 14h4l2 4-2 1a8 8 0 01-4-4z"/>',dnc:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',billing:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
+var NAVS=[["overview","Overview"],["plan","Daily call plan"],["live","Live room"],["calls","Call log"],["types","Call-center types"],["inbound","Incoming calls"],["dnc","Do not call"],["billing","Plan and usage"]];
+
+/* ---------- pages ---------- */
+function go(p){PAGE=p;render();window.scrollTo(0,0);$("#side").classList.remove("on")}
+function render(){
+  $("#navs").innerHTML=NAVS.map(function(n){var c=n[0]==="plan"?S.queue.length:n[0]==="live"?S.active.length:n[0]==="calls"?S.done.length:"";
+    return '<button class="nav'+(PAGE===n[0]?" on":"")+'" data-go="'+n[0]+'" type="button"'+(PAGE===n[0]?' aria-current="page"':"")+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n[0]]+'</svg>'+n[1]+(c!==""?'<span class="n">'+c+'</span>':"")+'</button>'}).join("");
+  $("#view").innerHTML=PAGES[PAGE]();
+}
+function stats(){var d=S.done,ans=d.filter(function(c){return SCRIPTS[c.path]}).length,good=d.filter(function(c){return c.tone==="ok"}).length;
+  return {plan:S.queue.length+S.active.length+d.length,called:d.length+S.active.length,ans:ans,good:good,trans:d.filter(function(c){return c.out==="Transferred to staff"}).length}}
+function head(t,s,extra){return '<div class="head"><div><h1>'+t+'</h1><p class="sub">'+s+'</p></div>'+(extra||"")+'</div>'}
+var PAGES={
+overview:function(){var st=stats(),m=Math.max(1,st.plan);
+  function fr(l,v){return '<div class="frow"><span>'+l+'</span><div class="fbar"><i style="width:'+Math.round(100*v/m)+'%"></i></div><b>'+v+'</b></div>'}
+  var by={};S.done.forEach(function(c){by[c.out]=(by[c.out]||0)+1});
+  return head("Overview","One sample day at a sample call center. The numbers move as the simulated calls finish in the Live room.",'<button class="btn p" data-go="live" type="button">Open the Live room</button>')+
+  '<div class="grid g4" id="ovKpis"><div class="card kpi"><span>In today\'s plan</span><b>'+st.plan+'</b><small>people to call</small></div><div class="card kpi"><span>Called so far</span><b>'+st.called+'</b><small>'+S.active.length+' in progress</small></div>'+
+  '<div class="card kpi"><span>Answered</span><b>'+st.ans+'</b><small>a conversation took place</small></div><div class="card kpi hi"><span>Agreed or completed</span><b>'+st.good+'</b><small>promise, booking, offer, survey</small></div></div>'+
+  '<div class="grid g2" style="margin-top:14px"><div class="card" id="ovFunnel"><h2>The day as a funnel</h2><div class="funnel">'+fr("In the plan",st.plan)+fr("Called",st.called)+fr("Answered",st.ans)+fr("Agreed",st.good)+'</div><p class="note" style="margin-top:12px">Sample numbers for this demo. They are not results from a real call center.</p></div>'+
+  '<div class="card"><h2>Results so far</h2>'+(Object.keys(by).length?'<table><tbody>'+Object.keys(by).map(function(k){return '<tr><td>'+esc(k)+'</td><td class="num" style="text-align:right">'+by[k]+'</td></tr>'}).join("")+'</tbody></table>':'<p class="note">No finished calls yet.</p>')+'</div></div>'},
+plan:function(){return head("Daily call plan","Each morning the system decides who to call, in order, and who not to call. Every row shows its reason.",'<button class="btn p" data-go="live" type="button">Start these calls</button>')+
+  '<div class="card" id="planList"><h2>To call today, highest priority first</h2><div class="tw"><table><thead><tr><th>#</th><th>Customer</th><th>Number</th><th>Type</th><th>Why now</th><th>Priority</th></tr></thead><tbody>'+
+  (S.queue.map(function(q,i){return '<tr><td class="num">'+(i+1)+'</td><td><b>'+esc(q.name)+'</b></td><td class="num">•••'+q.tail+'</td><td>'+esc(TYPES[q.type].t)+'</td><td>'+esc(q.why)+'</td><td class="num">'+q.pri+'</td></tr>'}).join("")||'<tr><td colspan="6" class="note">Every planned call has started. Press "Reset the demo" to begin again.</td></tr>')+'</tbody></table></div></div>'+
+  '<div class="card" id="planHeld" style="margin-top:14px"><h2>Not called today</h2><div class="tw"><table><thead><tr><th>Customer</th><th>Number</th><th>Reason</th></tr></thead><tbody>'+
+  S.held.map(function(h){return '<tr><td><b>'+esc(h.name)+'</b></td><td class="num">•••'+h.tail+'</td><td>'+pill(h.why,h.why.indexOf("do-not-call")>-1?"bad":"mute")+'</td></tr>'}).join("")+'</tbody></table></div></div>'},
+live:function(){var st=stats();
+  return head("Live room","Press Start and the queue is worked three calls at a time. Click any call to read the conversation as it happens.",
+   '<div class="row"><div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" class="'+(S.speed===1?"on":"")+'">Real speed</button><button type="button" data-speed="3" class="'+(S.speed===3?"on":"")+'">Fast</button></div>'+
+   '<button class="btn p" id="startBtn" type="button"'+(S.running||!S.queue.length?" disabled":"")+'>'+(S.running?"Calls running":S.queue.length?"Start the calls":"Queue finished")+'</button></div>')+
+  '<div class="row" style="margin-bottom:14px">'+pill("All calls are simulated","sim")+pill(S.running?"Queue open":"Queue waiting",S.running?"ok":"mute")+'<span class="note">Sample time '+now()+'</span></div>'+
+  '<div class="grid g4" id="liveKpis"><div class="card kpi"><span>In a call now</span><b>'+S.active.length+'</b><small>of 3 at the same time</small></div><div class="card kpi"><span>Finished today</span><b>'+S.done.length+'</b><small>'+st.ans+' answered</small></div>'+
+  '<div class="card kpi"><span>Passed to a person</span><b>'+st.trans+'</b><small>when the customer asks</small></div><div class="card kpi hi"><span>Waiting in the queue</span><b>'+S.queue.length+'</b><small>next: '+(S.queue[0]?esc(S.queue[0].name):"nobody")+'</small></div></div>'+
+  '<div class="card" style="margin-top:14px"><h2>Calls in progress</h2><div class="floor" id="floor">'+(S.active.map(callCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(S.running?"Dialling the next number.":"No calls yet. Press Start the calls.")+'</div>')+'</div></div>'+
+  '<div class="card" style="margin-top:14px"><h2>Just finished</h2>'+doneTable(S.done.slice(-5).reverse())+'</div>'},
+calls:function(){return head("Call log","Every call keeps its conversation, its result and a quality check. Click a row to open it.")+'<div class="card" id="callLog">'+doneTable(S.done.slice().reverse())+'</div>'},
+types:function(){var T=TYPES[S.type],key=Object.keys(SCRIPTS).filter(function(k){return SCRIPTS[k].type===S.type&&k.indexOf("in_")!==0})[0];
+  return head("Call-center types","The same engine serves six kinds of call center. Each one has its own script and its own list of results.")+
+  '<div class="tabs" id="typeTabs">'+Object.keys(TYPES).map(function(k){return '<button class="tab'+(k===S.type?" on":"")+'" data-type="'+k+'" type="button">'+TYPES[k].t+'</button>'}).join("")+'</div>'+
+  '<div class="grid g2"><div class="card"><h2>'+T.t+' at '+T.org+'</h2><p class="sub" style="margin:0 0 14px">'+T.goal+'</p><h2>Results the agent may record</h2><div class="codes">'+T.codes.map(function(c){return pill(c,"info")}).join("")+'</div>'+
+  '<p class="note" style="margin-top:14px">The agent can only choose a result from this list. The business side decides what each result means.</p></div>'+
+  '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">A sample call</h2><button class="btn sm p" id="playType" data-script="'+key+'" type="button">Play the call</button></div><div class="stage" id="typeStage"><p class="note">Press Play the call to watch a sample conversation.</p></div></div></div>'},
+inbound:function(){return head("Incoming calls","When a customer calls your number, the system looks up the caller, picks the script, and answers. Here it is as a simulation.")+
+  '<div class="grid g2"><div class="card"><h2>Answered number</h2><table><tbody><tr><td>Number</td><td class="num">+966 11 000 0000 (sample)</td></tr><tr><td>Belongs to</td><td>Example Clinics</td></tr><tr><td>Script</td><td>Appointments</td></tr><tr><td>Unknown callers</td><td>Answer without account details, offer a person</td></tr></tbody></table>'+
+  '<div class="row" style="margin-top:14px" id="inBtns"><button class="btn p" data-in="known" type="button">Call from a known customer</button><button class="btn" data-in="unknown" type="button">Call from an unknown number</button></div>'+
+  '<ol class="steps" id="inSteps" style="margin-top:14px"><li><div><b>The phone rings</b><span>A call arrives on the sample number.</span></div></li><li><div><b>Who is calling?</b><span id="inWho">The caller\'s number is looked up in this organization only.</span></div></li><li><div><b>Which script?</b><span id="inScript">The number\'s own script is used.</span></div></li><li><div><b>The agent answers</b><span>The conversation appears on the right.</span></div></li></ol></div>'+
+  '<div class="card"><h2>The conversation</h2><div class="stage" id="inStage"><p class="note">Choose a caller on the left.</p></div></div></div>'+
+  '<p class="note" style="margin-top:12px">In the real system this works in simulation and in tests. A real incoming call needs a paid phone line, which is not connected.</p>'},
+dnc:function(){var inPlan=S.queue.filter(function(q){return !blocked(q.tail)})[5]||S.queue[S.queue.length-1];
+  return head("Do not call","People on this list are never dialled and never get a message. Anyone who asks during a call is added automatically.")+
+  '<div class="grid g2"><div class="card" id="dncList"><h2>The list ('+S.dnc.length+')</h2><div class="tw"><table><thead><tr><th>Number</th><th>Customer</th><th>Reason</th><th>Added by</th><th>When</th></tr></thead><tbody>'+
+  S.dnc.map(function(d){return '<tr><td class="num">•••'+d.tail+'</td><td>'+esc(d.name||"Unknown")+'</td><td>'+esc(d.why)+'</td><td>'+esc(d.by)+'</td><td>'+esc(d.when)+'</td></tr>'}).join("")+'</tbody></table></div></div>'+
+  '<div class="card" id="dncAdd"><h2>Add a number</h2><div class="row"><label class="field">Last 4 digits<input class="in num" id="dncIn" maxlength="4" inputmode="numeric" placeholder="0107" value="'+(inPlan?inPlan.tail:"")+'"></label><button class="btn p" id="dncBtn" type="button">Add to the list</button></div>'+
+  '<p class="note" style="margin-top:12px">'+(inPlan?'Try it: •••'+inPlan.tail+' ('+esc(inPlan.name)+') is in today\'s plan. Add it and the waiting call is cancelled.':"Type any four digits.")+'</p>'+
+  '<h2 style="margin-top:18px">Also on this page in the real system</h2><ul class="checks"><li>Download one person\'s data as a file</li><li>Erase one person\'s data on request</li><li>A keep-for period for calls and recordings</li></ul></div></div>'},
+billing:function(){return head("Plan and usage","Each organization can have a plan with call minutes and limits. When the minutes are used up, calling stops or extra minutes are billed.")+
+  '<div class="grid g3"><div class="card kpi"><span>Plan</span><b>Sample</b><small>invented for this demo</small></div><div class="card kpi"><span>Status</span><b>Trial</b><small>9 days left</small></div><div class="card kpi"><span>Calls at the same time</span><b>3</b><small>plan limit</small></div></div>'+
+  '<div class="grid g2" style="margin-top:14px"><div class="card" id="billUse"><h2>This month</h2><div class="meter"><i style="width:62%"></i></div><p><b>62 of 100 minutes</b> used in the sample plan.</p><p class="note" style="margin-top:8px">Only real calls count. Simulated calls, like every call in this demo, are free and are counted apart.</p></div>'+
+  '<div class="card"><h2>Invoices</h2><table><thead><tr><th>Number</th><th>Month</th><th>Minutes</th><th>Status</th></tr></thead><tbody><tr><td class="num">INV-SAMPLE-01</td><td class="num">Sample month</td><td class="num">62</td><td>'+pill("Draft","mute")+'</td></tr></tbody></table><p class="note" style="margin-top:10px">No prices are shown: the real system has no payment provider connected, and invoices are marked paid by hand.</p></div></div>'}
+};
+function callCard(c){var last=c.last||"Ringing",fresh=c.fresh;c.fresh=false;return '<button class="call'+(c.state==="talk"?" talk":"")+(fresh?" new":"")+'" data-open="'+c.id+'" type="button"><span class="who"><span>'+esc(c.name)+'</span>'+pill(c.state==="talk"?"In a call":"Ringing",c.state==="talk"?"ok":"warn")+'</span><span class="last">'+esc(last)+'</span><span class="meta"><span>'+esc(TYPES[c.type].t)+'</span><span class="num">•••'+c.tail+'</span></span></button>'}
+function doneTable(rows){if(!rows.length)return '<p class="note">Nothing finished yet.</p>';
+  return '<div class="tw"><table><thead><tr><th>Time</th><th>Customer</th><th>Number</th><th>Type</th><th>Result</th><th>Length</th></tr></thead><tbody>'+rows.map(function(c){return '<tr class="click" data-open="'+c.id+'" tabindex="0"><td class="num">'+c.time+'</td><td><b>'+esc(c.name)+'</b></td><td class="num">•••'+c.tail+'</td><td>'+esc(TYPES[c.type].t)+'</td><td>'+pill(c.out,c.tone)+'</td><td class="num">'+(c.secs?"0:"+("0"+c.secs).slice(-2):"0:00")+'</td></tr>'}).join("")+'</tbody></table></div>'}
+
+/* ---------- the simulated call engine ---------- */
+function startCalls(){if(S.running||!S.queue.length)return;S.running=true;fill();render()}
+function fill(){while(S.active.length<3&&S.queue.length){var q=S.queue.shift();if(blocked(q.tail)){S.held.push({name:q.name,tail:q.tail,why:"On the do-not-call list"});continue}dial(q)}
+  if(!S.queue.length&&!S.active.length)S.running=false}
+function dial(q){var c={id:q.id,name:q.name,tail:q.tail,type:q.type,path:q.path,state:"ring",shown:0,last:"",secs:0,fresh:true};S.active.push(c);
+  later(function(){var sc=SCRIPTS[c.path];if(!sc){finish(c,NOTALK[c.path][0],NOTALK[c.path][1]);return}c.state="talk";say(c)},1600+Math.random()*900)}
+function say(c){var sc=SCRIPTS[c.path],ln=sc.lines[c.shown];if(!ln){finish(c,sc.out,sc.tone);return}
+  c.shown++;c.secs+=ln[0]==="tool"?2:7;if(ln[0]!=="tool")c.last=ln[2];
+  if(ln[0]==="tool"&&/do-not-call/.test(ln[1])&&!blocked(c.tail)){S.dnc.unshift({tail:c.tail,name:c.name,why:"Asked during a call",by:"The agent",when:"Just now"})}
+  paint();later(function(){say(c)},ln[0]==="tool"?700:1500)}
+function finish(c,out,tone){S.active=S.active.filter(function(x){return x!==c});tick();S.done.push({id:c.id,name:c.name,tail:c.tail,type:c.type,path:c.path,out:out,tone:tone,time:now(),secs:Math.min(59,c.secs)});fill();paint()}
+function paint(){var keep=PAGE==="types"||PAGE==="inbound"||PAGE==="billing"||(document.activeElement&&document.activeElement.tagName==="INPUT");
+  if(!keep)render(); else [].forEach.call(document.querySelectorAll("#navs .nav"),function(b){var k=b.dataset.go,s=b.querySelector(".n");if(s)s.textContent=k==="plan"?S.queue.length:k==="live"?S.active.length:S.done.length});
+  if(S.open)drawer(S.open,true)}
+
+/* ---------- drawer with the conversation ---------- */
+function findCall(id){return S.active.filter(function(c){return c.id===id})[0]||S.done.filter(function(c){return c.id===id})[0]}
+function lineHtml(ln,anim){var a=anim?" anim":"";return ln[0]==="tool"?'<div class="tool'+a+'">'+esc(ln[1])+'</div>':'<div class="msg '+ln[0]+a+'"><div class="w">'+(ln[0]==="agent"?"Halora agent":"Customer")+'</div><div class="a" lang="ar">'+esc(ln[1])+'</div><div class="e">'+esc(ln[2])+'</div></div>'}
+function drawer(id,keep){var c=findCall(id),d=$("#drawer");if(!c){closeDrawer();return}S.open=id;
+  var sc=SCRIPTS[c.path],live=c.state!==undefined,lines=sc?(live?sc.lines.slice(0,c.shown):sc.lines):[],body=d.querySelector(".body"),at=body?body.scrollTop:0;
+  d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><header><div class="t"><h3>'+esc(c.name)+'</h3>'+(live?pill(c.state==="talk"?"In a call":"Ringing",c.state==="talk"?"ok":"warn"):pill(c.out,c.tone))+pill("Simulated","sim")+'</div><div class="note">'+esc(TYPES[c.type].t)+' at '+esc(TYPES[c.type].org)+' · •••'+c.tail+(live?"":" · finished "+c.time)+'</div></header><div class="body">'+
+    (lines.map(function(l,n){return lineHtml(l,live&&keep&&n===lines.length-1&&c.painted!==lines.length)}).join("")||'<p class="note">'+(live?"Ringing. Nothing said yet.":esc((NOTALK[c.path]||["","","No conversation."])[2])+". No conversation took place.")+'</p>')+
+    (!live&&sc?'<div class="card" style="margin-top:8px"><h2>Quality check</h2><ul class="checks"><li>Greeted the customer and said who is calling</li><li>Checked the name before any detail</li><li>Kept to the script for this call type</li><li>Recorded one result from the allowed list</li></ul><p class="note" style="margin-top:8px">In the real system these checks are fixed rules, not an AI opinion.</p></div>':"")+'</div>';
+  c.painted=lines.length;d.classList.add("on");d.setAttribute("aria-hidden","false");$("#scrim").classList.add("on");var b=d.querySelector(".body");b.scrollTop=keep&&live?b.scrollHeight:at}
+function closeDrawer(){S.open=null;$("#drawer").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on")}
+
+/* ---------- a sample call played inside a page (types, incoming) ---------- */
+function play(stage,key,done){var sc=SCRIPTS[key],i=0;stage.innerHTML="";stage.dataset.run=key+Date.now();var run=stage.dataset.run;
+  (function step(){if(!stage.isConnected||stage.dataset.run!==run)return;var ln=sc.lines[i++];
+    if(!ln){stage.insertAdjacentHTML("beforeend",'<div style="justify-self:center;margin-top:4px">'+pill("Result: "+sc.out,sc.tone)+'</div>');stage.scrollTop=stage.scrollHeight;done&&done();return}
+    stage.insertAdjacentHTML("beforeend",lineHtml(ln,true));stage.lastChild.scrollIntoView({block:"nearest"});later(step,ln[0]==="tool"?650:1350)})()}
+function incoming(kind){var st=$("#inSteps").children,known=kind==="known";[].forEach.call(st,function(li){li.classList.remove("on")});$("#inStage").innerHTML='<p class="note">Ringing.</p>';
+  $("#inWho").textContent="The caller's number is looked up in this organization only.";$("#inScript").textContent="The number's own script is used.";
+  st[0].classList.add("on");
+  later(function(){if(!$("#inSteps"))return;st[1].classList.add("on");$("#inWho").textContent=known?"Found: Noura A., number ending 0101, appointment tomorrow.":"Not found. The number ending 0199 is not on this organization's records."},900);
+  later(function(){if(!$("#inSteps"))return;st[2].classList.add("on");$("#inScript").textContent=known?"Appointments, with this customer's details.":"The unknown-caller rule: no account details, offer a person."},1800);
+  later(function(){if(!$("#inSteps"))return;st[3].classList.add("on");play($("#inStage"),known?"in_known":"in_unknown")},2700)}
+function addDnc(){var v=($("#dncIn").value||"").replace(/\D/g,"");if(v.length!==4){toast("Type the last 4 digits of a sample number");return}
+  if(blocked(v)){toast("•••"+v+" is already on the list");return}
+  var q=S.queue.filter(function(x){return x.tail===v})[0];S.dnc.unshift({tail:v,name:q?q.name:"",why:"Added by hand",by:"You, in this demo",when:"Just now"});
+  if(q){S.queue=S.queue.filter(function(x){return x!==q});S.held.push({name:q.name,tail:q.tail,why:"On the do-not-call list"})}
+  render();toast(q?"Added. 1 waiting call cancelled.":"Added to the list.")}
+function reset(){timers.forEach(clearTimeout);timers=[];closeDrawer();S=seedState();render();toast("The demo is back to its start")}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){var t=e.target.closest("[data-go],[data-open],[data-close],[data-speed],[data-type],[data-in],#startBtn,#playType,#dncBtn,#resetBtn,#menuBtn,#scrim");if(!t)return;
+  if(t.dataset.go)go(t.dataset.go); else if(t.dataset.open)drawer(t.dataset.open); else if(t.hasAttribute("data-close")||t.id==="scrim")closeDrawer();
+  else if(t.dataset.speed){S.speed=+t.dataset.speed;render()} else if(t.dataset.type){S.type=t.dataset.type;render()} else if(t.dataset.in)incoming(t.dataset.in);
+  else if(t.id==="startBtn")startCalls(); else if(t.id==="playType")play($("#typeStage"),t.dataset.script); else if(t.id==="dncBtn")addDnc(); else if(t.id==="resetBtn")reset(); else if(t.id==="menuBtn")$("#side").classList.toggle("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&S.open&&!window.TOUR_ON)closeDrawer(); if(e.key==="Enter"&&e.target.matches&&e.target.matches("tr.click"))drawer(e.target.dataset.open)});
+render();
+
+/* ---------- guided tour: about 2 minutes, opens with demo.html?tour=1 ---------- */
+(function(){
+  var REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches,STEP=8500,i=-1,playing=true,raf=null,spot,card,cur=null,follow=null,t0=0;
+  var T=[
+    {run:function(){reset();go("overview")},sel:"#ovKpis",k:"Start of the day",t:"One screen for the whole day",x:"A manager sees how many people are in today's plan, how many were called, who answered and what was agreed. Everything here is sample data."},
+    {run:function(){go("plan")},sel:"#planList",k:"Planning",t:"Who to call, in order",x:"Each morning the system builds the list. Every row says why this person is called now, and the most urgent come first."},
+    {sel:"#planHeld",k:"Rules",t:"And who not to call",x:"Some people are left out, with the reason shown: on the do-not-call list, already called today, or the weekly limit reached."},
+    {run:function(){go("live");startCalls()},sel:"#floor",k:"Live room",t:"The calls start",x:"Three simulated calls run at the same time. Each card shows who is on the line and the last thing said.",wait:2600},
+    {run:function(){var c=S.active.filter(function(a){return SCRIPTS[a.path]})[0]||S.active[0]||S.done[S.done.length-1];if(c)drawer(c.id)},sel:"#drawer",k:"Listen in",t:"Read the conversation as it happens",x:"The agent speaks Gulf Arabic. The English line under each sentence is only for this demo. Grey chips show what the system did, such as recording a promise.",wait:900,long:1.5},
+    {run:function(){closeDrawer();go("calls")},sel:"#callLog",k:"Call log",t:"Every call keeps its result",x:"The agent may only record a result from a fixed list. Open any row for the full conversation and a rule-based quality check."},
+    {run:function(){S.type="appointments";go("types")},sel:"#typeTabs",k:"Six types",t:"One engine, six kinds of call center",x:"Collections, customer service, sales, appointments, surveys and verification. Each has its own script and its own results."},
+    {run:function(){var b=$("#playType");b&&b.click()},sel:"#typeStage",k:"Appointments",t:"A clinic moves an appointment",x:"The customer cannot come tomorrow, so the agent checks the free slots and books a new one.",wait:500,long:1.4},
+    {run:function(){go("inbound");setTimeout(function(){incoming("known")},500)},sel:"#inSteps",k:"Incoming calls",t:"A customer calls you",x:"The caller is recognised by number, inside one organization only, and the right script is chosen. An unknown caller gets no account details.",wait:700,long:1.3},
+    {run:function(){go("dnc")},sel:"#dncAdd",k:"Consent",t:"Do not call means do not call",x:"Add a number and its waiting call is cancelled at once. A customer who asks during a call is added by the agent.",then:function(){var b=$("#dncBtn");b&&b.click()}},
+    {run:function(){go("billing")},sel:"#billUse",k:"Plans",t:"Usage against a plan",x:"Minutes are counted per organization. When a plan's minutes run out, calling stops or extra minutes are billed. Simulated calls are never billed."},
+    {end:true,k:"That is Halora",t:"A call center platform around an AI voice agent",x:"I built the platform: planning, rules, live room, records, API and billing. The voice and language models are external services that plug in. Every call here is simulated. Explore on your own."}
+  ];
+  function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+  function vis(sel){var n=$(sel);return n&&n.getBoundingClientRect().height>0?n:null}
+  function waitFor(sel,ms,cb){var s=Date.now();(function p(){var n=vis(sel);if(n||Date.now()-s>ms)return cb(n);setTimeout(p,120)})()}
+  function place(){if(!card)return;var s=T[i];if(!s)return;if(!s.end){var fresh=vis(s.sel);if(fresh)cur=fresh}
+    if(s.end||!cur||!cur.isConnected){spot.style.opacity=0;card.classList.add("center");return}
+    var r=cur.getBoundingClientRect(),pad=8,vh=innerHeight,vw=innerWidth,top=Math.max(8,r.top-pad),left=Math.max(8,r.left-pad),w=Math.min(r.width+pad*2,vw-16),h=Math.min(r.height+pad*2,vh-top-8);
+    spot.style.opacity=1;spot.style.top=top+"px";spot.style.left=left+"px";spot.style.width=w+"px";spot.style.height=Math.max(40,h)+"px";card.classList.remove("center");if(vw<=640)return;
+    var cw=card.offsetWidth,ch=card.offsetHeight,ct=r.bottom+16,cl=Math.min(Math.max(16,r.left),vw-cw-16);
+    if(ct+ch>vh-16)ct=r.top-ch-16; if(ct<16){ct=Math.max(16,Math.min(vh-ch-16,r.top+16));cl=r.left-cw-20; if(cl<16)cl=Math.min(vw-cw-16,r.right+20); if(cl+cw>vw-16)cl=vw-cw-16}
+    card.style.top=Math.max(16,ct)+"px";card.style.left=Math.max(16,cl)+"px"}
+  function draw(){var s=T[i];card.innerHTML='<div class="ht-k">'+s.k+'</div><h3>'+s.t+'</h3><p>'+s.x+'</p><div class="ht-bar"><i></i></div><div class="ht-row"><span class="ht-n">'+(i+1)+' of '+T.length+'</span><span class="sp"></span>'+
+      (s.end?'<button class="btn sm" data-a="again" type="button">Watch again</button><button class="btn sm p" data-a="stop" type="button">Explore on my own</button>':
+      '<button class="btn sm" data-a="back" type="button"'+(i?"":" disabled")+'>Back</button><button class="btn sm" data-a="toggle" type="button">'+(playing?"Pause":"Play")+'</button><button class="btn sm p" data-a="next" type="button">Next</button><button class="btn sm" data-a="stop" type="button">Close</button>');
+    [].forEach.call(card.querySelectorAll("[data-a]"),function(b){b.onclick=function(){({back:back,next:next,toggle:function(){playing=!playing;draw()},stop:stop,again:function(){i=-1;playing=!REDUCED;next()}})[b.dataset.a]()}});place();bar()}
+  function bar(){cancelAnimationFrame(raf);var b=card&&card.querySelector(".ht-bar i"),s=T[i];if(!b)return;if(s.end||!playing){b.style.width=s.end?"100%":"0";return}
+    t0=Date.now();var ms=STEP*(s.long||1);(function f(){if(!card)return;var p=Math.min(1,(Date.now()-t0)/ms);b.style.width=(p*100)+"%";if(p<1)raf=requestAnimationFrame(f);else next()})()}
+  function show(n){i=n;var s=T[i];cancelAnimationFrame(raf);try{s.run&&s.run()}catch(e){}
+    setTimeout(function(){if(!card)return;if(s.end){cur=null;draw();return}
+      waitFor(s.sel,4000,function(n){cur=n;if(n&&n.id!=="drawer")n.scrollIntoView({block:"center",behavior:REDUCED?"auto":"smooth"});
+        setTimeout(function(){if(!card)return;draw();if(s.then)setTimeout(function(){try{card&&s.then()}catch(e){}},1600)},REDUCED?0:420)})},s.wait||300)}
+  function next(){if(i<T.length-1)show(i+1)}
+  function back(){if(i>0)show(i-1)}
+  function key(e){if(!card)return;if(e.key==="Escape")stop();else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")back()}
+  function stop(){cancelAnimationFrame(raf);clearInterval(follow);document.removeEventListener("keydown",key);if(card){card.remove();spot.remove()}card=spot=null;cur=null;window.TOUR_ON=false}
+  window.startTour=function(){if(card)stop();window.TOUR_ON=true;spot=el('<div class="ht-spot" aria-hidden="true"></div>');card=el('<div class="ht-card" role="dialog" aria-live="polite" aria-label="Guided tour"></div>');
+    document.body.appendChild(spot);document.body.appendChild(card);document.addEventListener("keydown",key);addEventListener("resize",place);follow=setInterval(place,400);i=-1;playing=!REDUCED;next()};
+  $("#tourStart").onclick=window.startTour;
+  if(/[?&]tour=1/.test(location.search))setTimeout(window.startTour,700);
+})();
+</script>
+</body>
+</html>
