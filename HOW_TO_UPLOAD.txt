@@ -1,0 +1,20 @@
+Halora product page and live demo
+
+Upload every file in this folder (except this text file) to a new public repository named: halora
+All files go in the main folder (no sub-folders):
+  index.html                       the product page (English)
+  ar.html                          the product page (Arabic)
+  demo.html                        the live demo and the guided tour (demo.html?tour=1)
+  logo.svg                         the Halora mark
+  inter-latin-wght-normal.woff2    the font, so the pages load nothing from other sites
+  readex-pro-arabic-wght-normal.woff2   the Arabic font (Readex Pro, open licence OFL 1.1)
+  hl-live.webp, hl-plan.webp, hl-call.webp, hl-types.webp, hl-inbound.webp, hl-dnc.webp, hl-overview.webp, hl-agent.webp
+                                   pictures of the demo, sample data only
+
+Steps:
+1. On github.com, create a public repository named halora and sign in yourself.
+2. Add file, Upload files. Drag the files in. Commit changes.
+3. Settings, Pages: Source "Deploy from a branch", branch main, folder / (root). Save.
+4. Wait 1 to 2 minutes, then open https://abdelrahamannelmogyy.github.io/Halora/
+
+Do not upload this text file.
