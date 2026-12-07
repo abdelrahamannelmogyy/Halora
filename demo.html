@@ -136,25 +136,25 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:las
 <script>
 /* ---------- sample data: every name, company and number below is invented for this demo ---------- */
 var TYPES={
-  collections:{t:"Collections",org:"Example Finance",goal:"Remind a customer about a payment that is due and agree a date to pay.",codes:["Promise to pay","Paid already","Asks for time","Disputes the amount","Do not call"]},
+  collections:{t:"Collections",org:"Example Services",goal:"Remind a customer about a payment that is due and agree a date to pay.",codes:["Promise to pay","Paid already","Asks for time","Disputes the amount","Do not call"]},
   customer_service:{t:"Customer service",org:"Example Telecom",goal:"Follow up a complaint, open a ticket, or pass the caller to a person.",codes:["Solved","Ticket opened","Transferred to staff","Call back later"]},
   sales:{t:"Sales and renewals",org:"Example Telecom",goal:"Offer a renewal or an upgrade and record the answer.",codes:["Accepted the offer","Interested","Not interested","Call back later"]},
   appointments:{t:"Appointments",org:"Example Clinics",goal:"Confirm tomorrow's appointment, or move it to a free slot.",codes:["Confirmed","Rescheduled","Cancelled","No answer"]},
   surveys:{t:"Surveys",org:"Example Clinics",goal:"Ask a short list of questions and save the answers.",codes:["Survey completed","Partly answered","Refused"]},
-  verification:{t:"Verification",org:"Example Finance",goal:"Check that the customer's details are still right and record what changed.",codes:["Details confirmed","Update requested","Wrong person"]}
+  verification:{t:"Verification",org:"Example Services",goal:"Check that the customer's details are still right and record what changed.",codes:["Details confirmed","Update requested","Wrong person"]}
 };
 var SCRIPTS={
   promise:{type:"collections",out:"Promise to pay",tone:"ok",lines:[
-    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للتمويل. أكلم الأستاذة نورة؟","Peace be upon you. This is the automated assistant from Example Finance. Am I speaking with Ms Noura?"],
+    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للخدمات. أكلم الأستاذة نورة؟","Peace be upon you. This is the automated assistant from Example Services. Am I speaking with Ms Noura?"],
     ["customer","إيه نعم، تفضل.","Yes, go ahead."],
     ["tool","Looks up the account"],
-    ["agent","عندك قسط مستحق بمبلغ 450 ريال. متى يناسبك السداد؟","You have an instalment of 450 riyals due. When can you pay?"],
+    ["agent","عندك فاتورة مستحقة بمبلغ 450 ريال. متى يناسبك السداد؟","You have an invoice of 450 riyals due. When can you pay?"],
     ["customer","أقدر أسدد يوم الخميس.","I can pay on Thursday."],
     ["tool","Records the promise for Thursday"],
     ["agent","تمام، سجلت وعد السداد ليوم الخميس. شكرًا لك.","Done. I recorded your promise to pay on Thursday. Thank you."],
     ["tool","Records the outcome: Promise to pay"]]},
   dnc:{type:"collections",out:"Do not call",tone:"bad",dnc:true,lines:[
-    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للتمويل. أكلم الأستاذ سالم؟","Peace be upon you. This is the automated assistant from Example Finance. Am I speaking with Mr Salem?"],
+    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للخدمات. أكلم الأستاذ سالم؟","Peace be upon you. This is the automated assistant from Example Services. Am I speaking with Mr Salem?"],
     ["customer","لو سمحت لا تتصلون علي مرة ثانية.","Please do not call me again."],
     ["agent","أبشر، ما راح نتصل عليك مرة ثانية. نعتذر عن الإزعاج.","Understood. We will not call you again. Sorry for the trouble."],
     ["tool","Adds the number to the do-not-call list"],
@@ -192,7 +192,7 @@ var SCRIPTS={
     ["agent","شكرًا لك على وقتك.","Thank you for your time."],
     ["tool","Records the outcome: Survey completed"]]},
   verify:{type:"verification",out:"Update requested",tone:"info",lines:[
-    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للتمويل. نتصل لتحديث بياناتك. هل عنوانك ما زال في الرياض؟","Peace be upon you. This is the automated assistant from Example Finance. I am calling to update your details. Is your address still in Riyadh?"],
+    ["agent","السلام عليكم، معك المساعد الآلي من شركة المثال للخدمات. نتصل لتحديث بياناتك. هل عنوانك ما زال في الرياض؟","Peace be upon you. This is the automated assistant from Example Services. I am calling to update your details. Is your address still in Riyadh?"],
     ["customer","لا، انتقلت جدة.","No, I moved to Jeddah."],
     ["tool","Records the change request"],
     ["agent","سجلت طلب التحديث وبيراجعه الموظف. شكرًا لك.","I recorded the update request and a member of staff will review it. Thank you."],
@@ -213,7 +213,7 @@ var SCRIPTS={
 var NOTALK={noanswer:["No answer","warn","Tries again later today"],busy:["Busy","warn","Tries again in 30 minutes"],voicemail:["Voicemail","mute","Hangs up, no message left"]};
 function seedState(){return {
   queue:[
-    {id:"q1",name:"Noura A.",tail:"0101",type:"collections",why:"Instalment due 6 days ago",pri:92,path:"promise"},
+    {id:"q1",name:"Noura A.",tail:"0101",type:"collections",why:"Invoice due 6 days ago",pri:92,path:"promise"},
     {id:"q2",name:"Fahad M.",tail:"0102",type:"appointments",why:"Appointment tomorrow, not confirmed",pri:88,path:"resched"},
     {id:"q3",name:"Reem K.",tail:"0103",type:"sales",why:"Plan ends in 5 days",pri:81,path:"offer"},
     {id:"q4",name:"Salem H.",tail:"0104",type:"collections",why:"Broke a promise last week",pri:79,path:"dnc"},
