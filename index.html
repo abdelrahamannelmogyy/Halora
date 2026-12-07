@@ -6,6 +6,7 @@
 <title>Halora</title>
 <meta name="description" content="Halora: a call center platform built around an AI voice agent. It plans who to call, runs the calls, records every result and keeps the rules. Designed and built by Abdelrahman Elmogy. The demo uses sample data only.">
 <link rel="icon" href="logo.svg">
+<link rel="alternate" hreflang="ar" href="ar.html">
 <style>
 /* Halora product page. Light aurora background, glass cards, sky and teal accents: the same look as the app. One file, no build step, no web requests. */
 @font-face{font-family:"Inter";src:url("inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -30,12 +31,13 @@ p{margin:0}
 header.top{position:sticky;top:0;z-index:20;background:rgba(241,246,252,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:18px;padding-block:11px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em}
-.nav nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.nav nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
 .nav nav a{color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:550}.nav nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font:650 15px var(--body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--solid)}
 .btn.primary{border:0;color:#fff;background:linear-gradient(135deg,#0284c7,#0f9488);box-shadow:0 6px 22px rgba(14,165,233,.32)}
 .btn.sm{padding:8px 12px;font-size:13.5px}
-@media (max-width:860px){.nav nav{display:none}.nav .btn.sm{margin-left:auto}.nav .btn.sm+.btn.sm{margin-left:0}}
+@media (max-width:1040px){.nav nav{display:none}.nav{gap:8px}.nav .btn.sm{margin-inline-start:auto}.nav .btn.sm~.btn.sm{margin-inline-start:0}}
+@media (max-width:480px){.nav .pf{display:none}}
 .hero{padding-block:56px 44px}
 .hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
 .hero h1{font-size:clamp(36px,5vw,60px);line-height:1.04;margin:14px 0 18px}
@@ -49,7 +51,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(241,246,252,.84);bac
 .frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--solid)}
 .frame .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:#f6f9fd}
 .frame .bar i{width:10px;height:10px;border-radius:50%;background:#d5deea}
-.frame .bar span{margin-left:10px;font:500 12px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame .bar span{margin-inline-start:10px;font:500 12px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frame a{display:block}
 @media (max-width:900px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:36px}}
 .stats{border-block:1px solid var(--line);background:var(--panel)}
@@ -90,7 +92,7 @@ section.block{padding-block:80px}
 .rules code{font:500 13px var(--mono);color:var(--violet)}
 @media (max-width:900px){.rules{grid-template-columns:1fr}}
 .limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.limits li{border:1px solid var(--line);border-left:4px solid #d97706;border-radius:12px;padding:14px 16px;background:var(--solid)}
+.limits li{border:1px solid var(--line);border-inline-start:4px solid #d97706;border-radius:12px;padding:14px 16px;background:var(--solid)}
 .limits b{display:block;font-weight:700}.limits span{color:var(--mute);font-size:14.5px}
 @media (max-width:820px){.limits{grid-template-columns:1fr}}
 .arch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto minmax(0,1.4fr);gap:12px;align-items:center;margin-bottom:34px}
@@ -107,14 +109,14 @@ section.block{padding-block:80px}
 @media (max-width:820px){.notes{grid-template-columns:1fr}}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .stack span{font:500 13px var(--mono);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mute);background:var(--solid)}
-.pair-note{margin-top:28px;border-left:3px solid var(--violet);padding:12px 16px;background:var(--solid);border-radius:0 12px 12px 0;color:var(--mute);max-width:840px}
+.pair-note{margin-top:28px;border-inline-start:3px solid var(--violet);padding:12px 16px;background:var(--solid);border-radius:0 12px 12px 0;color:var(--mute);max-width:840px}
 .pair-note b{color:var(--ink)}
 .stage .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .plan{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--solid);display:grid;gap:10px;align-content:start}
 .plan.now{border-color:var(--teal)}
 .plan .state{font:700 11.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .plan.now .state{color:var(--teal)}
-.plan ul{margin:0;padding-left:18px;color:var(--mute);font-size:14.5px;display:grid;gap:4px}
+.plan ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:14.5px;display:grid;gap:4px}
 @media (max-width:900px){.stage .grid{grid-template-columns:1fr}}
 .who{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
 .who span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;background:var(--solid)}
@@ -127,14 +129,30 @@ section.block{padding-block:80px}
 @media (max-width:820px){.contact .box{grid-template-columns:1fr}}
 footer{padding-block:28px 40px;color:var(--dim);font-size:13.5px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+/* The agent call: the one big, highlighted picture on the page */
+.spot{padding-block:64px 0}
+.frame.big{border:2px solid var(--sky);border-radius:18px;box-shadow:0 0 0 7px rgba(14,165,233,.13),0 34px 90px rgba(14,165,233,.30)}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:30px 0 0;padding:0}
+.points li{border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:14px;padding:16px;background:var(--solid);display:grid;gap:4px}
+.points b{font-weight:750;font-size:17px}.points span{color:var(--mute);font-size:14.5px}
+.spot-note{margin-top:18px;color:var(--mute);font-size:14.5px}.spot-note a{font-weight:650}
+@media (max-width:820px){.points{grid-template-columns:1fr}.spot{padding-top:44px}}
+/* Arabic page (ar.html): right to left, system Arabic fonts, no letter spacing */
+html[dir=rtl]{--body:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .eyebrow,[dir=rtl] .tag,[dir=rtl] .state,[dir=rtl] .lab,[dir=rtl] .brand,[dir=rtl] .stat b{letter-spacing:0}
+[dir=rtl] .hero h1{line-height:1.28}[dir=rtl] h2{line-height:1.35}[dir=rtl] h3{line-height:1.45}[dir=rtl] body{line-height:1.8}
+[dir=rtl] .pair-note{border-radius:12px 0 0 12px}
+[dir=rtl] .frame .bar span{font-family:var(--body);font-size:12.5px}
+section[id]{scroll-margin-top:72px}
+@media (min-width:901px){[dir=rtl] .arrow{transform:scaleX(-1)}}
 </style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"></div>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="#top"><img src="logo.svg" alt="" width="30" height="30">Halora</a>
-  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#features">Features</a><a href="#rules">Rules</a><a href="#limits">Honest limits</a><a href="#build">Under the hood</a></nav>
-  <a class="btn sm primary" href="demo.html">Live demo</a><a class="btn sm" href="https://abdelrahamannelmogyy.github.io/#cs-halora">Portfolio</a>
+  <nav aria-label="Sections"><a href="#agent">The agent on a call</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#rules">Rules</a><a href="#limits">Honest limits</a><a href="#build">Under the hood</a></nav>
+  <a class="btn sm primary" href="demo.html">Live demo</a><a class="btn sm pf" href="https://abdelrahamannelmogyy.github.io/#cs-halora">Portfolio</a><a class="btn sm" href="ar.html" lang="ar" dir="rtl">العربية</a>
 </div></header>
 
 <main id="top">
@@ -161,6 +179,18 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
   <div class="stat"><b>2</b><span>languages, Arabic and English</span></div>
   <div class="stat zero"><b>0</b><span>calls to a number on the do-not-call list</span></div>
 </div></div>
+
+<section class="block spot" id="agent"><div class="wrap">
+  <div class="head"><div class="eyebrow">The agent on a call</div><h2>This is the voice agent at work.</h2><p class="lead">A simulated collections call from the demo. The agent speaks Gulf Arabic, looks up the account while it talks, and records the result itself.</p></div>
+  <div class="frame big"><div class="bar"><i></i><i></i><i></i><span>Halora demo · The agent on a call</span></div>
+    <a href="hl-agent.webp" target="_blank" rel="noopener"><img src="hl-agent.webp" width="1600" height="1000" alt="The voice agent on a simulated collections call, sample data: it greets the customer in Arabic, looks up the account, states the instalment that is due, and records a promise to pay on Thursday."></a></div>
+  <ul class="points">
+    <li><b>It talks</b><span>It follows the script for that call type, in Gulf Arabic, line by line.</span></li>
+    <li><b>It looks things up</b><span>It reads the account during the call, such as the instalment that is due.</span></li>
+    <li><b>It records</b><span>It saves what was agreed and one result from a fixed list.</span></li>
+  </ul>
+  <p class="spot-note">Simulated call, sample data. The voice and language models are external services, and I did not build the AI model. <a href="demo.html?tour=1">Watch the 2-minute tour</a></p>
+</div></section>
 
 <section class="block story"><div class="wrap grid">
   <div class="head" style="margin:0">

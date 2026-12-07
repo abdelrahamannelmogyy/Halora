@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halora بالعربية</title>
+<meta name="description" content="Halora: منصة مركز اتصال مبنية حول وكيل صوتي بالذكاء الاصطناعي. تحدد من يُتصل به، وتجري المكالمات، وتسجل كل نتيجة، وتلتزم بالقواعد. من تصميم وبناء عبدالرحمن الموجي. العرض التجريبي ببيانات تجريبية فقط.">
+<link rel="icon" href="logo.svg">
+<link rel="alternate" hreflang="en" href="index.html">
+<style>
+/* Halora product page. Light aurora background, glass cards, sky and teal accents: the same look as the app. One file, no build step, no web requests. */
+@font-face{font-family:"Inter";src:url("inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#f1f6fc;--panel:rgba(255,255,255,.72);--solid:#fff;--line:rgba(26,37,64,.11);--ink:#1a2540;--mute:#48566f;--dim:#75839a;
+  --sky:#0ea5e9;--sky-deep:#0369a1;--teal:#0f9488;--violet:#7c3aed;--red:#c53030;--shadow:0 22px 60px rgba(26,37,64,.13);
+  --body:"Inter","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,Consolas,"Courier New",monospace;--wrap:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse at 12% 0%,rgba(14,165,233,.17),transparent 46%),radial-gradient(ellipse at 88% 4%,rgba(20,184,166,.15),transparent 42%),radial-gradient(ellipse at 50% 38%,rgba(139,92,246,.08),transparent 55%),var(--bg)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--sky-deep)}a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.022em;margin:0;font-weight:800}
+h2{font-size:clamp(27px,3.5vw,40px);line-height:1.1}
+h3{font-size:20px;line-height:1.25;font-weight:750}
+p{margin:0}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+.aura{height:4px;background:linear-gradient(90deg,var(--sky),#14b8a6 50%,#8b5cf6)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(241,246,252,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding-block:11px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.nav nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+.nav nav a{color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:550}.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font:650 15px var(--body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--solid)}
+.btn.primary{border:0;color:#fff;background:linear-gradient(135deg,#0284c7,#0f9488);box-shadow:0 6px 22px rgba(14,165,233,.32)}
+.btn.sm{padding:8px 12px;font-size:13.5px}
+@media (max-width:1040px){.nav nav{display:none}.nav{gap:8px}.nav .btn.sm{margin-inline-start:auto}.nav .btn.sm~.btn.sm{margin-inline-start:0}}
+@media (max-width:480px){.nav .pf{display:none}}
+.hero{padding-block:56px 44px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.04;margin:14px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#0284c7,#0f9488 60%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.said{margin-top:26px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel)}
+.said .lab{font:700 11.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.said .ar{font:500 19px/1.7 "Segoe UI",Tahoma,system-ui,sans-serif;direction:rtl;text-align:right;min-height:2.2em;transition:opacity .3s}
+.said .en{color:var(--mute);font-size:14.5px;min-height:3em;transition:opacity .3s}
+.said .swap{opacity:0}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--solid)}
+.frame .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:#f6f9fd}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#d5deea}
+.frame .bar span{margin-inline-start:10px;font:500 12px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame a{display:block}
+@media (max-width:900px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+.stats{border-block:1px solid var(--line);background:var(--panel)}
+.stats .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-block:22px}
+.stat b{display:block;font:800 clamp(26px,3vw,36px)/1.1 var(--body);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:var(--mute)}
+.stat.zero b{color:var(--teal)}
+@media (max-width:820px){.stats .row{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.zero{grid-column:1/-1}}
+section.block{padding-block:80px}
+.head{display:grid;gap:14px;margin-bottom:38px;max-width:780px}
+.story .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.story p+p{margin-top:16px}.story .txt{font-size:17.5px;max-width:62ch}
+.pains{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.pains li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.pains .x{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono);color:var(--red);border:1px solid var(--red)}
+.pains b{display:block;font-weight:650}.pains span{color:var(--mute);font-size:14.5px}
+@media (max-width:900px){.story .grid{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s;list-style:none;margin:0;padding:0}
+.flow li{counter-increment:s;border-top:3px solid var(--line);padding-top:14px}
+.flow li::before{content:counter(s);font:700 13px var(--mono);color:var(--sky-deep);display:block;margin-bottom:6px}
+.flow li.key{border-top-color:var(--teal)}
+.flow b{display:block;font-weight:750;font-size:17px}.flow span{color:var(--mute);font-size:14px}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:42px;border-top:1px solid var(--line)}
+.feat:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat:nth-of-type(even) .copy{order:2}
+.feat .copy{display:grid;gap:14px}.feat .copy p{color:var(--mute)}
+.feat ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:15px}
+.feat li::before{content:"";width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--teal)}
+.feat .tag{font:700 11.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+.shot.narrow{max-width:440px;margin-inline:auto}
+@media (max-width:900px){.feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:24px}.feat:nth-of-type(even) .copy{order:0}}
+.band{background:var(--panel);border-block:1px solid var(--line)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.rules li{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--solid);display:grid;gap:6px;align-content:start}
+.rules b{font-weight:750;font-size:16.5px}.rules span{color:var(--mute);font-size:14.5px}
+.rules code{font:500 13px var(--mono);color:var(--violet)}
+@media (max-width:900px){.rules{grid-template-columns:1fr}}
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.limits li{border:1px solid var(--line);border-inline-start:4px solid #d97706;border-radius:12px;padding:14px 16px;background:var(--solid)}
+.limits b{display:block;font-weight:700}.limits span{color:var(--mute);font-size:14.5px}
+@media (max-width:820px){.limits{grid-template-columns:1fr}}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto minmax(0,1.4fr);gap:12px;align-items:center;margin-bottom:34px}
+.node{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--solid);display:grid;gap:4px;align-content:start}
+.node b{font-weight:750;font-size:15px}.node span{font-size:13.5px;color:var(--mute)}
+.node.core{border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,184,166,.12)}
+.node.ext{border-style:dashed}
+.arrow{align-self:center;font:700 18px var(--mono);color:var(--dim)}
+.outs{display:grid;gap:8px}.outs .node{padding:10px 12px}
+@media (max-width:900px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;list-style:none;margin:0;padding:0}
+.notes li{padding-block:12px;border-bottom:1px solid var(--line);font-size:15px}
+.notes b{display:block;font-weight:650}.notes span{color:var(--mute)}
+@media (max-width:820px){.notes{grid-template-columns:1fr}}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font:500 13px var(--mono);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mute);background:var(--solid)}
+.pair-note{margin-top:28px;border-inline-start:3px solid var(--violet);padding:12px 16px;background:var(--solid);border-radius:0 12px 12px 0;color:var(--mute);max-width:840px}
+.pair-note b{color:var(--ink)}
+.stage .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--solid);display:grid;gap:10px;align-content:start}
+.plan.now{border-color:var(--teal)}
+.plan .state{font:700 11.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.plan.now .state{color:var(--teal)}
+.plan ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:14.5px;display:grid;gap:4px}
+@media (max-width:900px){.stage .grid{grid-template-columns:1fr}}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.who span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;background:var(--solid)}
+.contact{padding-block:80px}
+.contact .box{border:1px solid var(--teal);border-radius:22px;padding:clamp(22px,4vw,42px);background:var(--solid);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;box-shadow:var(--shadow)}
+.contact .lines{display:grid;gap:10px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f6f9fd;min-width:0}
+.line span{font:500 14px var(--mono);overflow-wrap:anywhere;min-width:0}
+.line a{white-space:nowrap;font-weight:650;font-size:14px;text-decoration:none}
+@media (max-width:820px){.contact .box{grid-template-columns:1fr}}
+footer{padding-block:28px 40px;color:var(--dim);font-size:13.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+/* The agent call: the one big, highlighted picture on the page */
+.spot{padding-block:64px 0}
+.frame.big{border:2px solid var(--sky);border-radius:18px;box-shadow:0 0 0 7px rgba(14,165,233,.13),0 34px 90px rgba(14,165,233,.30)}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:30px 0 0;padding:0}
+.points li{border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:14px;padding:16px;background:var(--solid);display:grid;gap:4px}
+.points b{font-weight:750;font-size:17px}.points span{color:var(--mute);font-size:14.5px}
+.spot-note{margin-top:18px;color:var(--mute);font-size:14.5px}.spot-note a{font-weight:650}
+@media (max-width:820px){.points{grid-template-columns:1fr}.spot{padding-top:44px}}
+/* Arabic page (ar.html): right to left, system Arabic fonts, no letter spacing */
+html[dir=rtl]{--body:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .eyebrow,[dir=rtl] .tag,[dir=rtl] .state,[dir=rtl] .lab,[dir=rtl] .brand,[dir=rtl] .stat b{letter-spacing:0}
+[dir=rtl] .hero h1{line-height:1.28}[dir=rtl] h2{line-height:1.35}[dir=rtl] h3{line-height:1.45}[dir=rtl] body{line-height:1.8}
+[dir=rtl] .pair-note{border-radius:12px 0 0 12px}
+[dir=rtl] .frame .bar span{font-family:var(--body);font-size:12.5px}
+section[id]{scroll-margin-top:72px}
+@media (min-width:901px){[dir=rtl] .arrow{transform:scaleX(-1)}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="30" height="30">Halora</a>
+  <nav aria-label="الأقسام"><a href="#agent">الوكيل في مكالمة</a><a href="#how">كيف يعمل</a><a href="#features">المزايا</a><a href="#rules">القواعد</a><a href="#limits">الحدود بصراحة</a><a href="#build">من الداخل</a></nav>
+  <a class="btn sm primary" href="demo.html">العرض التجريبي</a><a class="btn sm pf" href="https://abdelrahamannelmogyy.github.io/#cs-halora">معرض الأعمال</a><a class="btn sm" href="index.html" lang="en" dir="ltr">English</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">Halora · من تصميم وبناء عبدالرحمن الموجي</div>
+    <h1>منصة مركز اتصال مبنية حول <em>وكيل صوتي بالذكاء الاصطناعي</em>.</h1>
+    <p class="lead">Halora تحدد من يُتصل به، وتجري المكالمات عن طريق وكيل صوتي يتكلم باللهجة الخليجية، وتسجل كل نتيجة، وتلتزم بالقواعد. أنا بنيت المنصة. أما نماذج الصوت واللغة فهي خدمات خارجية تُربط بها.</p>
+    <div class="cta"><a class="btn primary" href="demo.html?tour=1">شاهد الجولة في دقيقتين</a><a class="btn" href="demo.html">جرّب العرض التجريبي</a></div>
+    <div class="said" aria-label="جملة من مكالمة محاكاة">
+      <div class="lab">من مكالمة محاكاة · بيانات تجريبية</div>
+      <div class="ar" id="saidAr" lang="ar">عندي الأحد 11 الصبح أو الاثنين 4 العصر. أيهم يناسبك؟</div>
+      <div class="en" id="saidEn">نوع المكالمة: المواعيد</div>
+    </div>
+  </div>
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · غرفة المتابعة</span></div>
+    <a href="hl-live.webp" target="_blank" rel="noopener"><img src="hl-live.webp" width="1600" height="1000" alt="غرفة المتابعة في العرض التجريبي: ثلاث مكالمات محاكاة جارية، وعدّادات اليوم، وقائمة بالمكالمات التي انتهت مع نتائجها."></a></div>
+</div></section>
+
+<div class="stats"><div class="wrap row">
+  <div class="stat"><b>6</b><span>أنواع من مراكز الاتصال على محرك واحد</span></div>
+  <div class="stat"><b>1,132</b><span>اختبارًا آليًا</span></div>
+  <div class="stat"><b>25</b><span>مسارًا في الواجهة البرمجية العامة</span></div>
+  <div class="stat"><b>2</b><span>لغتان: العربية والإنجليزية</span></div>
+  <div class="stat zero"><b>0</b><span>مكالمات لرقم في قائمة عدم الاتصال</span></div>
+</div></div>
+
+<section class="block spot" id="agent"><div class="wrap">
+  <div class="head"><div class="eyebrow">الوكيل في مكالمة</div><h2>هذا هو الوكيل الصوتي وهو يعمل.</h2><p class="lead">مكالمة تحصيل محاكاة من العرض التجريبي. الوكيل يتكلم باللهجة الخليجية، ويبحث عن الحساب أثناء الكلام، ويسجل النتيجة بنفسه.</p></div>
+  <div class="frame big"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · الوكيل في مكالمة</span></div>
+    <a href="hl-agent.webp" target="_blank" rel="noopener"><img src="hl-agent.webp" width="1600" height="1000" alt="الوكيل الصوتي في مكالمة تحصيل محاكاة ببيانات تجريبية: يحيّي العميلة بالعربية، ويبحث عن الحساب، ويذكر القسط المستحق، ويسجل وعد السداد ليوم الخميس."></a></div>
+  <ul class="points">
+    <li><b>يتكلم</b><span>يتبع نص نوع المكالمة، باللهجة الخليجية، جملة بعد جملة.</span></li>
+    <li><b>يبحث</b><span>يقرأ بيانات الحساب أثناء المكالمة، مثل القسط المستحق.</span></li>
+    <li><b>يسجل</b><span>يحفظ ما تم الاتفاق عليه ونتيجة واحدة من قائمة ثابتة.</span></li>
+  </ul>
+  <p class="spot-note">مكالمة محاكاة ببيانات تجريبية. نماذج الصوت واللغة خدمات خارجية، وأنا لم أبنِ نموذج الذكاء الاصطناعي. <a href="demo.html?tour=1">شاهد الجولة في دقيقتين</a></p>
+</div></section>
+
+<section class="block story"><div class="wrap grid">
+  <div class="head" style="margin:0">
+    <div class="eyebrow">المشكلة</div>
+    <h2>الروبوت الصوتي ليس مركز اتصال.</h2>
+    <div class="txt">
+      <p>الذكاء الاصطناعي الذي يستطيع إجراء محادثة هاتفية هو جزء واحد فقط. المنشأة تحتاج أيضًا أن تعرف بمن تتصل اليوم وبمن لا تتصل، وماذا قيل، وما الذي تم الاتفاق عليه، وكم كلّف ذلك، وأن العميل لا يرى أبدًا بيانات عميل آخر.</p>
+      <p>Halora هي هذا النظام المحيط. بدأت في 27 نوفمبر 2026 من أداة سابقة للحملات والتقارير، وحولتها إلى منصة واحدة يستطيع أي نوع من مراكز الاتصال استخدامها.</p>
+    </div>
+  </div>
+  <ul class="pains" aria-label="المشكلات التي تحلها">
+    <li><span class="x">1</span><div><b>لا أحد يخطط للمكالمات</b><span>يُتصل بالقوائم من الأعلى إلى الأسفل، بلا أولوية ولا سبب.</span></div></li>
+    <li><span class="x">2</span><div><b>القواعد في رؤوس الناس</b><span>عدم الاتصال وأوقات الاتصال والحد الأسبوعي أمور سهلة النسيان.</span></div></li>
+    <li><span class="x">3</span><div><b>لا أحد يرى ما قاله الوكيل</b><span>بدون متابعة مباشرة وسجل، لا يمكن الوثوق بوكيل آلي.</span></div></li>
+    <li><span class="x">4</span><div><b>أداة لكل نوع من المكالمات</b><span>التحصيل والحجوزات والاستبيانات تنتهي في أنظمة منفصلة.</span></div></li>
+    <li><span class="x">5</span><div><b>العملاء في قاعدة بيانات واحدة</b><span>بدون فصل حقيقي، خطأ واحد يعرض على عميل بيانات غيره.</span></div></li>
+  </ul>
+</div></section>
+
+<section class="block" id="how" style="padding-top:0"><div class="wrap">
+  <div class="head"><div class="eyebrow">كيف يعمل</div><h2>مسار واحد، من خطة الصباح إلى السجل.</h2></div>
+  <ol class="flow">
+    <li><b>الخطة</b><span>النظام يبني قائمة اليوم بالترتيب، مع سبب لكل صف.</span></li>
+    <li class="key"><b>الفحص</b><span>تُطبق أولًا قائمة عدم الاتصال وأوقات الاتصال والحد الأسبوعي وحدود الباقة.</span></li>
+    <li><b>الاتصال</b><span>طابور يسلّم المكالمات للوكيل الصوتي، عدة مكالمات في الوقت نفسه.</span></li>
+    <li><b>المحادثة</b><span>الوكيل يتبع نص نوع المكالمة، ويستطيع تحويلها إلى موظف.</span></li>
+    <li><b>التسجيل</b><span>تُحفظ المحادثة ونتيجة واحدة من قائمة ثابتة.</span></li>
+    <li><b>المراجعة</b><span>المديرون يتابعون الغرفة المباشرة، ويقرؤون أي مكالمة، ويرون أرقام اليوم.</span></li>
+  </ol>
+</div></section>
+
+<section class="block" id="features" style="padding-top:0"><div class="wrap">
+  <div class="head"><div class="eyebrow">المزايا</div><h2>ماذا يفعل، شاشة بعد شاشة.</h2><p class="lead">هذه الصور من العرض التجريبي في المتصفح. العرض نسخة صغيرة من الشاشات الحقيقية صُنعت لهذه الصفحة، بأسماء وأرقام مخترعة، وواجهته بالإنجليزية. النظام الحقيقي تطبيق Django بواجهة عربية وإنجليزية.</p></div>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">التخطيط</span><h3>خطة يومية مع الأسباب</h3>
+      <p>كل صباح يقرر النظام بمن يُتصل وبأي ترتيب. ويعرض أيضًا من استُبعد اليوم، ولماذا.</p>
+      <ul><li>أولوية وسبب واضح لكل صف.</li><li>مكالمة واحدة للعميل في اليوم، في كل الحملات.</li><li>حد أسبوعي لعدد المحاولات لكل عميل، تحدده كل منظمة.</li><li>أوقات اتصال وأيام بلا اتصال لكل منظمة.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · خطة الاتصال اليومية</span></div><a href="hl-plan.webp" target="_blank" rel="noopener"><img src="hl-plan.webp" width="1600" height="1000" alt="خطة الاتصال اليومية: عشرة عملاء تجريبيين بترتيب الأولوية مع سبب كل مكالمة، وتحتها ثلاثة أشخاص لا يُتصل بهم اليوم مع السبب."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">غرفة المتابعة</span><h3>تابع كل مكالمة لحظة بلحظة</h3>
+      <p>المشرف يرى المكالمات الجارية والطابور والنتائج. اضغط على أي مكالمة لتقرأ المحادثة سطرًا بسطر.</p>
+      <ul><li>حد لعدد المكالمات في الوقت نفسه، لكل منظمة.</li><li>إيقاف الطابور كله مؤقتًا، أو مكالمات منظمة واحدة.</li><li>الوكيل يحوّل المكالمة إلى موظف عندما يطلب العميل.</li><li>المكالمات المحاكاة تحمل علامة "محاكاة" في كل مكان.</li></ul></div>
+    <div class="frame shot narrow"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · مكالمة</span></div><a href="hl-call.webp" target="_blank" rel="noopener"><img src="hl-call.webp" width="832" height="1216" alt="مكالمة تحصيل محاكاة: الوكيل يحيّي العميلة بالعربية، والعميلة تعد بالسداد يوم الخميس، والنظام يسجل الوعد والنتيجة."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">ستة أنواع</span><h3>محرك واحد لستة أنواع من مراكز الاتصال</h3>
+      <p>التحصيل، وخدمة العملاء، والمبيعات والتجديد، والمواعيد، والاستبيانات، والتحقق. لكل نوع نصه الخاص وقائمة نتائجه الخاصة.</p>
+      <ul><li>الوكيل لا يسجل إلا نتيجة من قائمة ذلك النوع.</li><li>جهة العمل هي التي تقرر معنى كل نتيجة.</li><li>نصوص الوكيل لها إصدارات، ويمكن توزيع إصدارين على العملاء للمقارنة بينهما.</li><li>قاعدة معرفة يجيب منها الوكيل، بعد سؤال تأكيد أولًا.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · أنواع مراكز الاتصال</span></div><a href="hl-types.webp" target="_blank" rel="noopener"><img src="hl-types.webp" width="1600" height="1000" alt="نوع المواعيد: هدفه، والنتائج التي يجوز للوكيل تسجيلها، ومكالمة تجريبية يُنقل فيها موعد عيادة إلى يوم الأحد."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">المكالمات الواردة</span><h3>عندما يتصل بك العميل</h3>
+      <p>كل رقم يُرد عليه يتبع منظمة واحدة وله نصه الخاص. ويُبحث عن المتصل برقم هاتفه.</p>
+      <ul><li>المتصل المعروف يسمع النص ببياناته الخاصة.</li><li>المتصل غير المعروف لا تُعرض له أي بيانات حساب.</li><li>قاعدة لكل رقم: الرد، أو التحويل إلى موظف، أو الرفض.</li><li>اختُبرت بالمحاكاة. المكالمة الواردة الحقيقية تحتاج خط هاتف.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · المكالمات الواردة</span></div><a href="hl-inbound.webp" target="_blank" rel="noopener"><img src="hl-inbound.webp" width="1600" height="1000" alt="مكالمة واردة محاكاة: الهاتف يرن، ويُعرف المتصل من رقمه، ويُختار نص المواعيد، ويجيب الوكيل عن سؤال حول موعد."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">الموافقة</span><h3>عدم الاتصال، وحق محو البيانات</h3>
+      <p>قائمة عدم اتصال لكل منظمة يلتزم بها نظام الاتصال دائمًا، مع أدوات لبيانات الشخص.</p>
+      <ul><li>العميل الذي يطلب ذلك أثناء المكالمة يضيفه الوكيل إلى القائمة.</li><li>إضافة رقم تلغي مكالماته المنتظرة فورًا.</li><li>تنزيل بيانات شخص واحد أو محوها عند الطلب.</li><li>مدة حفظ للمكالمات والتسجيلات.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · عدم الاتصال</span></div><a href="hl-dnc.webp" target="_blank" rel="noopener"><img src="hl-dnc.webp" width="1600" height="1000" alt="قائمة عدم الاتصال ببيانات تجريبية، ونموذج لإضافة رقم موجود في خطة اليوم."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">لجهة العمل</span><h3>اليوم كله في شاشة واحدة</h3>
+      <p>كم شخصًا كان في الخطة، وكم اتُّصل به، ومن رد، وما الذي تم الاتفاق عليه.</p>
+      <ul><li>التقارير تفصل بين المكالمات الحقيقية والمكالمات المحاكاة.</li><li>منظمات وأدوار وسجل تدقيق لا يمكن تعديله.</li><li>واجهة برمجية عامة، وإشعارات آلية (webhooks)، وموصلات للأنظمة الأخرى.</li><li>باقات، واستخدام مقابل الباقة، وفواتير لكل منظمة.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>عرض Halora · نظرة عامة</span></div><a href="hl-overview.webp" target="_blank" rel="noopener"><img src="hl-overview.webp" width="1600" height="1000" alt="النظرة العامة: أربعة عدّادات لليوم التجريبي، ومسار من الخطة إلى الاتفاق، والنتائج حتى الآن."></a></div>
+  </article>
+</div></section>
+
+<section class="block band" id="rules"><div class="wrap">
+  <div class="head"><div class="eyebrow">قواعد مبنية في النظام</div><h2>قواعد يلتزم بها النظام، حتى في اليوم المزدحم.</h2><p class="lead">هذه القواعد مكتوبة في الشيفرة ومغطاة بالاختبارات.</p></div>
+  <ul class="rules">
+    <li><b>عدم الاتصال قرار نهائي</b><span>تُطبق القائمة عند بناء الطابور، ومرة أخرى عند سحب المكالمة منه.</span></li>
+    <li><b>النتائج من قائمة ثابتة</b><span>الوكيل يرسل رمزًا. وجهة العمل تحوله إلى حالة. الوكيل لا يغيّر الحالة بنفسه أبدًا.</span></li>
+    <li><b>المحاكاة معلَّمة</b><span>كل مكالمة محاكاة معلَّمة من البداية إلى النهاية، ولا تُحسب في الفواتير ولا كنتيجة حقيقية.</span></li>
+    <li><b>المكالمات الحقيقية تحتاج مفتاحين</b><span>الاتصال الحقيقي يبقى مغلقًا ما لم يُضبط <code>LK_TRANSPORT=sip</code> مع علامة موافقة صريحة.</span></li>
+    <li><b>منظمة واحدة، عرض واحد</b><span>كل صفحة وكل مفتاح للواجهة البرمجية محصور في بيانات منظمته فقط.</span></li>
+    <li><b>سجل تدقيق لا يمكن تعديله</b><span>تغييرات الإعدادات والأعضاء والقوائم والباقات تُكتب في سجل يزيد فقط.</span></li>
+  </ul>
+</div></section>
+
+<section class="block" id="limits"><div class="wrap">
+  <div class="head"><div class="eyebrow">الحدود بصراحة</div><h2>ما ليس عليه المشروع، حتى الآن.</h2><p class="lead">أفضّل أن تقرأ هذا هنا على أن تكتشفه لاحقًا.</p></div>
+  <ul class="limits">
+    <li><b>لم أبنِ نموذج ذكاء اصطناعي</b><span>أنا ربطت LiveKit Agents، وهو إطار مفتوح المصدر للوكلاء الصوتيين. نماذج اللغة وتحويل الكلام إلى نص والنص إلى كلام خدمات خارجية.</span></li>
+    <li><b>لم تُجرَ أي مكالمة هاتفية حقيقية</b><span>كل المكالمات حتى الآن محاكاة: بديل مكتوب مسبقًا يؤدي دور نموذج اللغة ودور العميل. المكالمة الحقيقية تحتاج خط هاتف مدفوعًا وخدمات صوت مدفوعة، وهي غير مربوطة.</span></li>
+    <li><b>لا عميل ولا نتائج</b><span>Halora ليس لها عميل ولا إيراد ولا نتائج مقيسة. أي رقم في العرض التجريبي بيانات تجريبية.</span></li>
+    <li><b>تعمل على حاسوب محمول واحد</b><span>ليست مستضافة. بدء التشغيل على الخادم والنسخ الاحتياطي وفحوص السلامة مكتوبة، لكن لم يُنفذ نشر حقيقي.</span></li>
+    <li><b>لا مزوّد دفع</b><span>الباقات وحدود الاستخدام والفواتير موجودة. الدفع يُسجل يدويًا.</span></li>
+    <li><b>العرض التجريبي نسخة</b><span>العرض في المتصفح نسخة صغيرة من الشاشات الحقيقية كُتبت لهذه الصفحة. لا يشغّل الشيفرة الحقيقية.</span></li>
+  </ul>
+</div></section>
+
+<section class="block band" id="build"><div class="wrap">
+  <div class="head"><div class="eyebrow">من الداخل</div><h2>نظام واحد، والأجزاء المدفوعة تُركت كمنافذ.</h2><p class="lead">الموقع ومحرك المكالمات يعملان في عملية Django واحدة على SQL Server. خطوط الهاتف ونماذج الذكاء الاصطناعي تُربط من الخارج، فلا حاجة لأي شيء مدفوع للتطوير أو الاختبار.</p></div>
+  <div class="arch" aria-label="البنية">
+    <div class="node"><b>المتصفح</b><span>صفحات تُجهَّز على الخادم بالعربية والإنجليزية، مع غرفة متابعة تتحدث مع حركة المكالمات.</span></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="node core"><b>Halora (Django)</b><span>خطة الاتصال، وطابور الاتصال، والقواعد، والمنظمات والأدوار، والواجهة البرمجية، والإشعارات الآلية، والفوترة، ومحرك المكالمات على LiveKit Agents.</span></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="outs">
+      <div class="node"><b>SQL Server</b><span>بيانات العمل، ولا تتغير إلا بملفات SQL مرقمة.</span></div>
+      <div class="node ext"><b>نماذج الذكاء الاصطناعي (خارجية)</b><span>اللغة، وتحويل الكلام إلى نص، والنص إلى كلام. غير مربوطة بعد.</span></div>
+      <div class="node ext"><b>خط الهاتف (خارجي)</b><span>خط SIP عن طريق خادم LiveKit. غير مربوط بعد.</span></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>مختبَر كمنتج</b><span>1,132 اختبارًا آليًا: 929 للموقع و203 لمحرك المكالمات، تعمل على قاعدة بيانات محلية ببيانات مخترعة.</span></li>
+    <li><b>قرارات مكتوبة</b><span>34 قرارًا تقنيًا، مع سبب كل قرار وحدوده.</span></li>
+    <li><b>مصنوع للربط</b><span>25 مسارًا في الواجهة البرمجية العامة بمفاتيح لكل منظمة، و19 نوعًا من الإشعارات الآلية بتوقيع على كل إرسال.</span></li>
+    <li><b>آمن عند التغيير</b><span>كل تغيير في قاعدة البيانات لأجل Halora هو ملف SQL مرقم ومعه ملف للتراجع عنه.</span></li>
+    <li><b>لا يتوقف بسبب الفوترة</b><span>إذا تعذرت قراءة الفوترة يستمر الاتصال. مشكلة في قاعدة البيانات لا توقف مركز اتصال العميل.</span></li>
+    <li><b>لغتان</b><span>واجهة عربية مع ترجمة إنجليزية كاملة لـ 3,147 نصًا في الواجهة.</span></li>
+  </ul>
+  <div class="stack" aria-label="التقنيات" dir="ltr"><span>Python</span><span>Django</span><span>SQL Server</span><span>LiveKit Agents</span><span>JavaScript</span><span>HTML and CSS</span><span>REST API</span><span>Webhooks</span></div>
+  <p class="pair-note"><b>كيف بُني.</b> أنا صممت المنتج، ووضعت القواعد وحد الصدق، وحسمت كل موازنة. وبنيته مع Claude Code كمساعد برمجة بالذكاء الاصطناعي، وهذا ما سمح لمهندس واحد ببناء واختبار نظام بهذا الحجم.</p>
+</div></section>
+
+<section class="block stage" id="stage"><div class="wrap">
+  <div class="head"><div class="eyebrow">أين وصل</div><h2>يعمل اليوم بالمحاكاة. المكالمات الحقيقية هي الخطوة التالية.</h2></div>
+  <div class="who"><span>فرق التحصيل</span><span>العيادات</span><span>دعم شركات الاتصالات</span><span>المبيعات والتجديد</span><span>فرق الاستبيانات</span></div>
+  <div class="grid">
+    <div class="plan now"><span class="state">اليوم</span><h3>مكتمل بالمحاكاة</h3><ul><li>التخطيط، والطابور، وغرفة المتابعة، والسجلات، والتقارير</li><li>ستة أنواع من مراكز الاتصال، والمكالمات الواردة، وعدم الاتصال</li><li>المنظمات، والواجهة البرمجية، والإشعارات الآلية، والباقات، والفواتير</li></ul></div>
+    <div class="plan"><span class="state">التالي</span><h3>أول مكالمة حقيقية</h3><ul><li>خط هاتف (SIP)</li><li>خدمات الصوت واللغة</li><li>اختبار كامل على خط حقيقي</li></ul></div>
+    <div class="plan"><span class="state">لاحقًا</span><h3>تجربة مستضافة</h3><ul><li>خادم مع نسخ احتياطي ومراقبة</li><li>منظمة تجريبية واحدة</li><li>نتائج مقيسة، تُنشر فقط عندما تكون حقيقية</li></ul></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap box">
+  <div><div class="eyebrow">التواصل</div><h2 style="margin:10px 0 12px">تريد أن تراه على مكالماتك؟</h2>
+    <p class="lead">أنا عبدالرحمن الموجي، مهندس بيانات وأتمتة من القاهرة. جرّب <a href="demo.html">العرض التجريبي</a>، أو راسلني: يسعدني أن أعرض النظام كاملًا، أو أن نتحدث عن طريقتي في بناء أنظمة البيانات والأتمتة.</p></div>
+  <div class="lines">
+    <div class="line"><span dir="ltr">Abdelrahmannelmogyy22@gmail.com</span><a href="mailto:Abdelrahmannelmogyy22@gmail.com?subject=Halora">راسلني</a></div>
+    <div class="line"><span dir="ltr">linkedin.com/in/abdelrahman-elmogyy</span><a href="https://www.linkedin.com/in/abdelrahman-elmogyy" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="line"><span dir="ltr">abdelrahamannelmogyy.github.io</span><a href="https://abdelrahamannelmogyy.github.io/">معرض الأعمال</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Halora · من تصميم وبناء عبدالرحمن الموجي، القاهرة، 2026</span><span>كل الصور والعرض التجريبي ببيانات تجريبية. لا عميل حقيقي ولا رقم حقيقي ولا مكالمة حقيقية.</span></div></footer>
+<script>
+/* The sample line under the headline changes every few seconds: one line from each simulated call type. */
+(function(){var L=[
+  ["المواعيد","عندي الأحد 11 الصبح أو الاثنين 4 العصر. أيهم يناسبك؟"],
+  ["التحصيل","تمام، سجلت وعد السداد ليوم الخميس. شكرًا لك."],
+  ["خدمة العملاء","أبشر، فتحت لك بلاغ وبحولك الحين لموظف من الفريق."],
+  ["عدم الاتصال","أبشر، ما راح نتصل عليك مرة ثانية. نعتذر عن الإزعاج."],
+  ["الاستبيانات","من 1 إلى 5، كم تقيّم الخدمة؟"]],
+  i=0,a=document.getElementById("saidAr"),e=document.getElementById("saidEn");
+  if(!a||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  setInterval(function(){i=(i+1)%L.length;a.classList.add("swap");e.classList.add("swap");
+    setTimeout(function(){a.textContent=L[i][1];e.textContent="نوع المكالمة: "+L[i][0];a.classList.remove("swap");e.classList.remove("swap")},300)},4200)})();
+</script>
+</body>
+</html>
