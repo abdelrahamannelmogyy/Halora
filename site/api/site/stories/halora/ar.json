@@ -1,0 +1,698 @@
+{
+ "slug": "halora",
+ "lang": "ar",
+ "dir": "rtl",
+ "title": "Halora: كل مكالمة مخطط لها ومسموعة ومسجلة",
+ "description": "منصة لمراكز الاتصال مع وكيل صوتي يتكلم باللهجة الخليجية. تعمل اليوم بالمحاكاة.",
+ "theme": {
+  "name": "Halora gold",
+  "background": "#07070a",
+  "gold": "#d8b46a",
+  "text": "#f3efe6",
+  "muted": "#9a958a",
+  "font_ar": "\"Readex Pro\", \"Segoe UI\", Tahoma, sans-serif",
+  "font_en": "\"Inter\", \"Segoe UI\", Arial, sans-serif",
+  "bloom": 0.8
+ },
+ "sections": [
+  {
+   "order": 10,
+   "kind": "hero",
+   "ring": null,
+   "ring_label": null,
+   "heading": "كل مكالمة مخطط لها ومسموعة ومسجلة.",
+   "body": "Halora منصة لمراكز الاتصال. وكيل صوتي يتكلم باللهجة الخليجية يجري المكالمات، و Halora تحدد من يُتصل به، وتلتزم بالقواعد، وتكتب ما تم الاتفاق عليه. أنا بنيت المنصة، أما نماذج الصوت واللغة فهي خدمات خارجية.",
+   "scroll": [
+    0.0,
+    0.12
+   ],
+   "data": {}
+  },
+  {
+   "order": 20,
+   "kind": "ring",
+   "ring": 1,
+   "ring_label": "١",
+   "heading": "الخطة اليومية",
+   "body": "كل صباح يبني النظام قائمة اليوم بالترتيب، مع سبب لكل صف، ويعرض من استُبعد ولماذا.",
+   "scroll": [
+    0.12,
+    0.24
+   ],
+   "data": {}
+  },
+  {
+   "order": 30,
+   "kind": "ring",
+   "ring": 2,
+   "ring_label": "٢",
+   "heading": "القواعد",
+   "body": "قبل أي مكالمة تُطبق قائمة عدم الاتصال وأوقات الاتصال والحد الأسبوعي للمحاولات وحدود الباقة.",
+   "scroll": [
+    0.24,
+    0.36
+   ],
+   "data": {}
+  },
+  {
+   "order": 40,
+   "kind": "ring",
+   "ring": 3,
+   "ring_label": "٣",
+   "heading": "طابور الاتصال",
+   "body": "طابور يسلّم المكالمات للوكيل الصوتي، عدة مكالمات في الوقت نفسه، ضمن حد كل منظمة.",
+   "scroll": [
+    0.36,
+    0.48
+   ],
+   "data": {}
+  },
+  {
+   "order": 50,
+   "kind": "ring",
+   "ring": 4,
+   "ring_label": "٤",
+   "heading": "الوكيل الصوتي",
+   "body": "يتكلم باللهجة الخليجية، ويتبع نص نوع المكالمة، ويحوّل المكالمة إلى موظف عندما يطلب العميل. يعمل بمحركات ذكاء اصطناعي خارجية.",
+   "scroll": [
+    0.48,
+    0.6
+   ],
+   "data": {}
+  },
+  {
+   "order": 60,
+   "kind": "ring",
+   "ring": 5,
+   "ring_label": "٥",
+   "heading": "غرفة المراقبة",
+   "body": "المشرف يرى المكالمات الجارية والطابور والنتائج، ويقرأ أي مكالمة سطرًا بسطر، ويستطيع إيقاف الطابور.",
+   "scroll": [
+    0.6,
+    0.72
+   ],
+   "data": {}
+  },
+  {
+   "order": 70,
+   "kind": "ring",
+   "ring": 6,
+   "ring_label": "٦",
+   "heading": "السجل",
+   "body": "تُحفظ المحادثة ونتيجة واحدة من قائمة ثابتة، وكل تغيير في سجل تدقيق لا يُعدَّل.",
+   "scroll": [
+    0.72,
+    0.84
+   ],
+   "data": {}
+  },
+  {
+   "order": 80,
+   "kind": "close",
+   "ring": null,
+   "ring_label": null,
+   "heading": "من خطة الصباح إلى السجل، في نظام واحد.",
+   "body": "",
+   "scroll": [
+    0.84,
+    1.0
+   ],
+   "data": {}
+  },
+  {
+   "order": 90,
+   "kind": "numbers",
+   "ring": null,
+   "ring_label": null,
+   "heading": "بالأرقام",
+   "body": "",
+   "scroll": null,
+   "data": {
+    "items": [
+     {
+      "value": "٦",
+      "text": "أنواع من مراكز الاتصال على محرك واحد"
+     },
+     {
+      "value": "١٬٠٤١",
+      "text": "اختبارًا آليًا للمنصة"
+     },
+     {
+      "value": "٢١٠",
+      "text": "اختبارًا آليًا للوكيل الصوتي"
+     },
+     {
+      "value": "٦١",
+      "text": "عنوانًا في الواجهة البرمجية العامة"
+     },
+     {
+      "value": "٢٠",
+      "text": "نوعًا من الأحداث الموقّعة"
+     },
+     {
+      "value": "٢",
+      "text": "لغتان: العربية والإنجليزية"
+     }
+    ],
+    "note": "أرقام من الكود والاختبارات بتاريخ ٢٠٢٦-١٢-٠٩."
+   }
+  },
+  {
+   "order": 100,
+   "kind": "features",
+   "ring": null,
+   "ring_label": null,
+   "heading": "ماذا يفعل، شاشة بعد شاشة",
+   "body": "",
+   "scroll": null,
+   "data": {
+    "items": [
+     {
+      "image": "hl-plan.webp",
+      "w": 1600,
+      "h": 1000,
+      "title": "خطة يومية مع الأسباب",
+      "text": "أولوية وسبب واضح لكل صف، ومكالمة واحدة للعميل في اليوم في كل الحملات."
+     },
+     {
+      "image": "hl-live.webp",
+      "w": 1600,
+      "h": 1000,
+      "title": "غرفة المتابعة المباشرة",
+      "text": "المكالمات الجارية والطابور والنتائج، مع ملاحظة التحويل عندما يُحوَّل العميل لموظف."
+     },
+     {
+      "image": "hl-call.webp",
+      "w": 832,
+      "h": 1216,
+      "title": "كل مكالمة مكتوبة",
+      "text": "المحادثة سطرًا بسطر والنتيجة التي سُجلت."
+     },
+     {
+      "image": "hl-types.webp",
+      "w": 1600,
+      "h": 1000,
+      "title": "٦ أنواع من المكالمات",
+      "text": "التحصيل وخدمة العملاء والمبيعات والمواعيد والاستبيانات والتحقق، على محرك واحد."
+     },
+     {
+      "image": "hl-dnc.webp",
+      "w": 1600,
+      "h": 1000,
+      "title": "قائمة عدم الاتصال",
+      "text": "رقم في القائمة لا يُتصل به."
+     }
+    ],
+    "note": "الصور من العرض التجريبي ببيانات وأسماء مخترعة."
+   }
+  },
+  {
+   "order": 110,
+   "kind": "rules",
+   "ring": null,
+   "ring_label": null,
+   "heading": "القواعد التي يلتزم بها",
+   "body": "",
+   "scroll": null,
+   "data": {
+    "items": [
+     {
+      "text": "قائمة عدم الاتصال لكل منظمة."
+     },
+     {
+      "text": "أوقات اتصال وأيام بلا اتصال لكل منظمة."
+     },
+     {
+      "text": "حد أسبوعي لعدد المحاولات لكل عميل."
+     },
+     {
+      "text": "مكالمة واحدة للعميل في اليوم، في كل الحملات."
+     },
+     {
+      "text": "حد لعدد المكالمات في الوقت نفسه، لكل منظمة."
+     },
+     {
+      "text": "كل منظمة لا ترى إلا بياناتها."
+     }
+    ]
+   }
+  },
+  {
+   "order": 120,
+   "kind": "limits",
+   "ring": null,
+   "ring_label": null,
+   "heading": "الحدود بصراحة",
+   "body": "",
+   "scroll": null,
+   "data": {
+    "items": [
+     {
+      "text": "Halora تعمل اليوم بالمحاكاة. لم تُجرَ أي مكالمة هاتفية حقيقية بعد؛ المكالمات الحقيقية هي الخطوة التالية."
+     },
+     {
+      "text": "نماذج الصوت واللغة خدمات خارجية. أنا دمجتها، ولم أبنِ نموذج الذكاء الاصطناعي."
+     },
+     {
+      "text": "لا يوجد عملاء بعد، ولا خادم عام."
+     },
+     {
+      "text": "٤ موصلات لأنظمة CRM مبنية من التوثيق العام، ولم تُختبر على حساب حقيقي."
+     }
+    ]
+   }
+  },
+  {
+   "order": 130,
+   "kind": "architecture",
+   "ring": null,
+   "ring_label": null,
+   "heading": "من الداخل",
+   "body": "",
+   "scroll": null,
+   "data": {
+    "items": [
+     {
+      "title": "المنصة:",
+      "text": "Django مع SQL Server، بواجهة عربية وإنجليزية."
+     },
+     {
+      "title": "الوكيل:",
+      "text": "عامل صوتي مبني على LiveKit Agents، يعمل اليوم بالمحاكاة."
+     },
+     {
+      "title": "المنظمات:",
+      "text": "أدوار وصلاحيات وسجل تدقيق، وفصل بيانات كل منظمة."
+     },
+     {
+      "title": "التكامل:",
+      "text": "واجهة برمجية عامة بمفاتيح لكل منظمة و٢٠ نوعًا من الأحداث الموقّعة."
+     }
+    ]
+   }
+  },
+  {
+   "order": 140,
+   "kind": "roadmap",
+   "ring": null,
+   "ring_label": null,
+   "heading": "الخطوات التالية",
+   "body": "",
+   "scroll": null,
+   "data": {
+    "items": [
+     {
+      "text": "مكالمات حقيقية عبر خط SIP."
+     },
+     {
+      "text": "صوت عربي حقيقي بجودة الإنتاج."
+     },
+     {
+      "text": "خادم عام وتسجيل ذاتي للعملاء."
+     },
+     {
+      "text": "أول عميل تجريبي بنتائج مقاسة."
+     }
+    ]
+   }
+  },
+  {
+   "order": 150,
+   "kind": "contact",
+   "ring": null,
+   "ring_label": null,
+   "heading": "تواصل معي",
+   "body": "",
+   "scroll": null,
+   "data": {
+    "links": [
+     {
+      "href": "mailto:Abdelrahmannelmogyy22@gmail.com?subject=Halora",
+      "label": "بالبريد الإلكتروني"
+     },
+     {
+      "href": "https://www.linkedin.com/in/abdelrahman-elmogyy",
+      "label": "على LinkedIn"
+     }
+    ]
+   }
+  }
+ ],
+ "film": [
+  {
+   "order": 10,
+   "kind": "hero",
+   "ring": null,
+   "ring_label": null,
+   "heading": "كل مكالمة مخطط لها ومسموعة ومسجلة.",
+   "body": "Halora منصة لمراكز الاتصال. وكيل صوتي يتكلم باللهجة الخليجية يجري المكالمات، و Halora تحدد من يُتصل به، وتلتزم بالقواعد، وتكتب ما تم الاتفاق عليه. أنا بنيت المنصة، أما نماذج الصوت واللغة فهي خدمات خارجية.",
+   "scroll": [
+    0.0,
+    0.12
+   ],
+   "data": {}
+  },
+  {
+   "order": 20,
+   "kind": "ring",
+   "ring": 1,
+   "ring_label": "١",
+   "heading": "الخطة اليومية",
+   "body": "كل صباح يبني النظام قائمة اليوم بالترتيب، مع سبب لكل صف، ويعرض من استُبعد ولماذا.",
+   "scroll": [
+    0.12,
+    0.24
+   ],
+   "data": {}
+  },
+  {
+   "order": 30,
+   "kind": "ring",
+   "ring": 2,
+   "ring_label": "٢",
+   "heading": "القواعد",
+   "body": "قبل أي مكالمة تُطبق قائمة عدم الاتصال وأوقات الاتصال والحد الأسبوعي للمحاولات وحدود الباقة.",
+   "scroll": [
+    0.24,
+    0.36
+   ],
+   "data": {}
+  },
+  {
+   "order": 40,
+   "kind": "ring",
+   "ring": 3,
+   "ring_label": "٣",
+   "heading": "طابور الاتصال",
+   "body": "طابور يسلّم المكالمات للوكيل الصوتي، عدة مكالمات في الوقت نفسه، ضمن حد كل منظمة.",
+   "scroll": [
+    0.36,
+    0.48
+   ],
+   "data": {}
+  },
+  {
+   "order": 50,
+   "kind": "ring",
+   "ring": 4,
+   "ring_label": "٤",
+   "heading": "الوكيل الصوتي",
+   "body": "يتكلم باللهجة الخليجية، ويتبع نص نوع المكالمة، ويحوّل المكالمة إلى موظف عندما يطلب العميل. يعمل بمحركات ذكاء اصطناعي خارجية.",
+   "scroll": [
+    0.48,
+    0.6
+   ],
+   "data": {}
+  },
+  {
+   "order": 60,
+   "kind": "ring",
+   "ring": 5,
+   "ring_label": "٥",
+   "heading": "غرفة المراقبة",
+   "body": "المشرف يرى المكالمات الجارية والطابور والنتائج، ويقرأ أي مكالمة سطرًا بسطر، ويستطيع إيقاف الطابور.",
+   "scroll": [
+    0.6,
+    0.72
+   ],
+   "data": {}
+  },
+  {
+   "order": 70,
+   "kind": "ring",
+   "ring": 6,
+   "ring_label": "٦",
+   "heading": "السجل",
+   "body": "تُحفظ المحادثة ونتيجة واحدة من قائمة ثابتة، وكل تغيير في سجل تدقيق لا يُعدَّل.",
+   "scroll": [
+    0.72,
+    0.84
+   ],
+   "data": {}
+  },
+  {
+   "order": 80,
+   "kind": "close",
+   "ring": null,
+   "ring_label": null,
+   "heading": "من خطة الصباح إلى السجل، في نظام واحد.",
+   "body": "",
+   "scroll": [
+    0.84,
+    1.0
+   ],
+   "data": {}
+  }
+ ],
+ "frame_packs": [
+  {
+   "name": "halora-core",
+   "width": 720,
+   "height": 720,
+   "poster": "/static/site_stories/frames/halora-core/poster.webp",
+   "frames": [
+    "/static/site_stories/frames/halora-core/f000.webp",
+    "/static/site_stories/frames/halora-core/f001.webp",
+    "/static/site_stories/frames/halora-core/f002.webp",
+    "/static/site_stories/frames/halora-core/f003.webp",
+    "/static/site_stories/frames/halora-core/f004.webp",
+    "/static/site_stories/frames/halora-core/f005.webp",
+    "/static/site_stories/frames/halora-core/f006.webp",
+    "/static/site_stories/frames/halora-core/f007.webp",
+    "/static/site_stories/frames/halora-core/f008.webp",
+    "/static/site_stories/frames/halora-core/f009.webp",
+    "/static/site_stories/frames/halora-core/f010.webp",
+    "/static/site_stories/frames/halora-core/f011.webp",
+    "/static/site_stories/frames/halora-core/f012.webp",
+    "/static/site_stories/frames/halora-core/f013.webp",
+    "/static/site_stories/frames/halora-core/f014.webp",
+    "/static/site_stories/frames/halora-core/f015.webp",
+    "/static/site_stories/frames/halora-core/f016.webp",
+    "/static/site_stories/frames/halora-core/f017.webp",
+    "/static/site_stories/frames/halora-core/f018.webp",
+    "/static/site_stories/frames/halora-core/f019.webp",
+    "/static/site_stories/frames/halora-core/f020.webp",
+    "/static/site_stories/frames/halora-core/f021.webp",
+    "/static/site_stories/frames/halora-core/f022.webp",
+    "/static/site_stories/frames/halora-core/f023.webp",
+    "/static/site_stories/frames/halora-core/f024.webp",
+    "/static/site_stories/frames/halora-core/f025.webp",
+    "/static/site_stories/frames/halora-core/f026.webp",
+    "/static/site_stories/frames/halora-core/f027.webp",
+    "/static/site_stories/frames/halora-core/f028.webp",
+    "/static/site_stories/frames/halora-core/f029.webp",
+    "/static/site_stories/frames/halora-core/f030.webp",
+    "/static/site_stories/frames/halora-core/f031.webp",
+    "/static/site_stories/frames/halora-core/f032.webp",
+    "/static/site_stories/frames/halora-core/f033.webp",
+    "/static/site_stories/frames/halora-core/f034.webp",
+    "/static/site_stories/frames/halora-core/f035.webp",
+    "/static/site_stories/frames/halora-core/f036.webp",
+    "/static/site_stories/frames/halora-core/f037.webp",
+    "/static/site_stories/frames/halora-core/f038.webp",
+    "/static/site_stories/frames/halora-core/f039.webp",
+    "/static/site_stories/frames/halora-core/f040.webp",
+    "/static/site_stories/frames/halora-core/f041.webp",
+    "/static/site_stories/frames/halora-core/f042.webp",
+    "/static/site_stories/frames/halora-core/f043.webp",
+    "/static/site_stories/frames/halora-core/f044.webp",
+    "/static/site_stories/frames/halora-core/f045.webp",
+    "/static/site_stories/frames/halora-core/f046.webp",
+    "/static/site_stories/frames/halora-core/f047.webp",
+    "/static/site_stories/frames/halora-core/f048.webp",
+    "/static/site_stories/frames/halora-core/f049.webp",
+    "/static/site_stories/frames/halora-core/f050.webp",
+    "/static/site_stories/frames/halora-core/f051.webp",
+    "/static/site_stories/frames/halora-core/f052.webp",
+    "/static/site_stories/frames/halora-core/f053.webp",
+    "/static/site_stories/frames/halora-core/f054.webp",
+    "/static/site_stories/frames/halora-core/f055.webp",
+    "/static/site_stories/frames/halora-core/f056.webp",
+    "/static/site_stories/frames/halora-core/f057.webp",
+    "/static/site_stories/frames/halora-core/f058.webp",
+    "/static/site_stories/frames/halora-core/f059.webp",
+    "/static/site_stories/frames/halora-core/f060.webp",
+    "/static/site_stories/frames/halora-core/f061.webp",
+    "/static/site_stories/frames/halora-core/f062.webp",
+    "/static/site_stories/frames/halora-core/f063.webp",
+    "/static/site_stories/frames/halora-core/f064.webp",
+    "/static/site_stories/frames/halora-core/f065.webp",
+    "/static/site_stories/frames/halora-core/f066.webp",
+    "/static/site_stories/frames/halora-core/f067.webp",
+    "/static/site_stories/frames/halora-core/f068.webp",
+    "/static/site_stories/frames/halora-core/f069.webp",
+    "/static/site_stories/frames/halora-core/f070.webp",
+    "/static/site_stories/frames/halora-core/f071.webp",
+    "/static/site_stories/frames/halora-core/f072.webp",
+    "/static/site_stories/frames/halora-core/f073.webp",
+    "/static/site_stories/frames/halora-core/f074.webp",
+    "/static/site_stories/frames/halora-core/f075.webp",
+    "/static/site_stories/frames/halora-core/f076.webp",
+    "/static/site_stories/frames/halora-core/f077.webp",
+    "/static/site_stories/frames/halora-core/f078.webp",
+    "/static/site_stories/frames/halora-core/f079.webp",
+    "/static/site_stories/frames/halora-core/f080.webp",
+    "/static/site_stories/frames/halora-core/f081.webp",
+    "/static/site_stories/frames/halora-core/f082.webp",
+    "/static/site_stories/frames/halora-core/f083.webp",
+    "/static/site_stories/frames/halora-core/f084.webp",
+    "/static/site_stories/frames/halora-core/f085.webp",
+    "/static/site_stories/frames/halora-core/f086.webp",
+    "/static/site_stories/frames/halora-core/f087.webp",
+    "/static/site_stories/frames/halora-core/f088.webp",
+    "/static/site_stories/frames/halora-core/f089.webp",
+    "/static/site_stories/frames/halora-core/f090.webp",
+    "/static/site_stories/frames/halora-core/f091.webp",
+    "/static/site_stories/frames/halora-core/f092.webp",
+    "/static/site_stories/frames/halora-core/f093.webp",
+    "/static/site_stories/frames/halora-core/f094.webp",
+    "/static/site_stories/frames/halora-core/f095.webp",
+    "/static/site_stories/frames/halora-core/f096.webp",
+    "/static/site_stories/frames/halora-core/f097.webp",
+    "/static/site_stories/frames/halora-core/f098.webp",
+    "/static/site_stories/frames/halora-core/f099.webp",
+    "/static/site_stories/frames/halora-core/f100.webp",
+    "/static/site_stories/frames/halora-core/f101.webp",
+    "/static/site_stories/frames/halora-core/f102.webp",
+    "/static/site_stories/frames/halora-core/f103.webp",
+    "/static/site_stories/frames/halora-core/f104.webp",
+    "/static/site_stories/frames/halora-core/f105.webp",
+    "/static/site_stories/frames/halora-core/f106.webp",
+    "/static/site_stories/frames/halora-core/f107.webp",
+    "/static/site_stories/frames/halora-core/f108.webp",
+    "/static/site_stories/frames/halora-core/f109.webp",
+    "/static/site_stories/frames/halora-core/f110.webp",
+    "/static/site_stories/frames/halora-core/f111.webp",
+    "/static/site_stories/frames/halora-core/f112.webp",
+    "/static/site_stories/frames/halora-core/f113.webp",
+    "/static/site_stories/frames/halora-core/f114.webp",
+    "/static/site_stories/frames/halora-core/f115.webp",
+    "/static/site_stories/frames/halora-core/f116.webp",
+    "/static/site_stories/frames/halora-core/f117.webp",
+    "/static/site_stories/frames/halora-core/f118.webp",
+    "/static/site_stories/frames/halora-core/f119.webp",
+    "/static/site_stories/frames/halora-core/f120.webp",
+    "/static/site_stories/frames/halora-core/f121.webp",
+    "/static/site_stories/frames/halora-core/f122.webp",
+    "/static/site_stories/frames/halora-core/f123.webp",
+    "/static/site_stories/frames/halora-core/f124.webp",
+    "/static/site_stories/frames/halora-core/f125.webp",
+    "/static/site_stories/frames/halora-core/f126.webp",
+    "/static/site_stories/frames/halora-core/f127.webp",
+    "/static/site_stories/frames/halora-core/f128.webp",
+    "/static/site_stories/frames/halora-core/f129.webp",
+    "/static/site_stories/frames/halora-core/f130.webp",
+    "/static/site_stories/frames/halora-core/f131.webp",
+    "/static/site_stories/frames/halora-core/f132.webp",
+    "/static/site_stories/frames/halora-core/f133.webp",
+    "/static/site_stories/frames/halora-core/f134.webp",
+    "/static/site_stories/frames/halora-core/f135.webp",
+    "/static/site_stories/frames/halora-core/f136.webp",
+    "/static/site_stories/frames/halora-core/f137.webp",
+    "/static/site_stories/frames/halora-core/f138.webp",
+    "/static/site_stories/frames/halora-core/f139.webp",
+    "/static/site_stories/frames/halora-core/f140.webp",
+    "/static/site_stories/frames/halora-core/f141.webp",
+    "/static/site_stories/frames/halora-core/f142.webp",
+    "/static/site_stories/frames/halora-core/f143.webp",
+    "/static/site_stories/frames/halora-core/f144.webp",
+    "/static/site_stories/frames/halora-core/f145.webp",
+    "/static/site_stories/frames/halora-core/f146.webp",
+    "/static/site_stories/frames/halora-core/f147.webp",
+    "/static/site_stories/frames/halora-core/f148.webp",
+    "/static/site_stories/frames/halora-core/f149.webp",
+    "/static/site_stories/frames/halora-core/f150.webp",
+    "/static/site_stories/frames/halora-core/f151.webp",
+    "/static/site_stories/frames/halora-core/f152.webp",
+    "/static/site_stories/frames/halora-core/f153.webp",
+    "/static/site_stories/frames/halora-core/f154.webp",
+    "/static/site_stories/frames/halora-core/f155.webp",
+    "/static/site_stories/frames/halora-core/f156.webp",
+    "/static/site_stories/frames/halora-core/f157.webp",
+    "/static/site_stories/frames/halora-core/f158.webp",
+    "/static/site_stories/frames/halora-core/f159.webp",
+    "/static/site_stories/frames/halora-core/f160.webp",
+    "/static/site_stories/frames/halora-core/f161.webp",
+    "/static/site_stories/frames/halora-core/f162.webp",
+    "/static/site_stories/frames/halora-core/f163.webp",
+    "/static/site_stories/frames/halora-core/f164.webp",
+    "/static/site_stories/frames/halora-core/f165.webp",
+    "/static/site_stories/frames/halora-core/f166.webp",
+    "/static/site_stories/frames/halora-core/f167.webp",
+    "/static/site_stories/frames/halora-core/f168.webp",
+    "/static/site_stories/frames/halora-core/f169.webp",
+    "/static/site_stories/frames/halora-core/f170.webp",
+    "/static/site_stories/frames/halora-core/f171.webp",
+    "/static/site_stories/frames/halora-core/f172.webp",
+    "/static/site_stories/frames/halora-core/f173.webp",
+    "/static/site_stories/frames/halora-core/f174.webp",
+    "/static/site_stories/frames/halora-core/f175.webp",
+    "/static/site_stories/frames/halora-core/f176.webp",
+    "/static/site_stories/frames/halora-core/f177.webp",
+    "/static/site_stories/frames/halora-core/f178.webp",
+    "/static/site_stories/frames/halora-core/f179.webp",
+    "/static/site_stories/frames/halora-core/f180.webp",
+    "/static/site_stories/frames/halora-core/f181.webp",
+    "/static/site_stories/frames/halora-core/f182.webp",
+    "/static/site_stories/frames/halora-core/f183.webp",
+    "/static/site_stories/frames/halora-core/f184.webp",
+    "/static/site_stories/frames/halora-core/f185.webp",
+    "/static/site_stories/frames/halora-core/f186.webp",
+    "/static/site_stories/frames/halora-core/f187.webp",
+    "/static/site_stories/frames/halora-core/f188.webp",
+    "/static/site_stories/frames/halora-core/f189.webp",
+    "/static/site_stories/frames/halora-core/f190.webp",
+    "/static/site_stories/frames/halora-core/f191.webp",
+    "/static/site_stories/frames/halora-core/f192.webp",
+    "/static/site_stories/frames/halora-core/f193.webp",
+    "/static/site_stories/frames/halora-core/f194.webp",
+    "/static/site_stories/frames/halora-core/f195.webp",
+    "/static/site_stories/frames/halora-core/f196.webp",
+    "/static/site_stories/frames/halora-core/f197.webp",
+    "/static/site_stories/frames/halora-core/f198.webp",
+    "/static/site_stories/frames/halora-core/f199.webp",
+    "/static/site_stories/frames/halora-core/f200.webp",
+    "/static/site_stories/frames/halora-core/f201.webp",
+    "/static/site_stories/frames/halora-core/f202.webp",
+    "/static/site_stories/frames/halora-core/f203.webp",
+    "/static/site_stories/frames/halora-core/f204.webp",
+    "/static/site_stories/frames/halora-core/f205.webp",
+    "/static/site_stories/frames/halora-core/f206.webp",
+    "/static/site_stories/frames/halora-core/f207.webp",
+    "/static/site_stories/frames/halora-core/f208.webp",
+    "/static/site_stories/frames/halora-core/f209.webp",
+    "/static/site_stories/frames/halora-core/f210.webp",
+    "/static/site_stories/frames/halora-core/f211.webp",
+    "/static/site_stories/frames/halora-core/f212.webp",
+    "/static/site_stories/frames/halora-core/f213.webp",
+    "/static/site_stories/frames/halora-core/f214.webp",
+    "/static/site_stories/frames/halora-core/f215.webp",
+    "/static/site_stories/frames/halora-core/f216.webp",
+    "/static/site_stories/frames/halora-core/f217.webp",
+    "/static/site_stories/frames/halora-core/f218.webp",
+    "/static/site_stories/frames/halora-core/f219.webp",
+    "/static/site_stories/frames/halora-core/f220.webp",
+    "/static/site_stories/frames/halora-core/f221.webp",
+    "/static/site_stories/frames/halora-core/f222.webp",
+    "/static/site_stories/frames/halora-core/f223.webp",
+    "/static/site_stories/frames/halora-core/f224.webp",
+    "/static/site_stories/frames/halora-core/f225.webp",
+    "/static/site_stories/frames/halora-core/f226.webp",
+    "/static/site_stories/frames/halora-core/f227.webp",
+    "/static/site_stories/frames/halora-core/f228.webp",
+    "/static/site_stories/frames/halora-core/f229.webp",
+    "/static/site_stories/frames/halora-core/f230.webp",
+    "/static/site_stories/frames/halora-core/f231.webp",
+    "/static/site_stories/frames/halora-core/f232.webp",
+    "/static/site_stories/frames/halora-core/f233.webp",
+    "/static/site_stories/frames/halora-core/f234.webp",
+    "/static/site_stories/frames/halora-core/f235.webp",
+    "/static/site_stories/frames/halora-core/f236.webp",
+    "/static/site_stories/frames/halora-core/f237.webp",
+    "/static/site_stories/frames/halora-core/f238.webp",
+    "/static/site_stories/frames/halora-core/f239.webp"
+   ]
+  }
+ ],
+ "updated_at": "2026-12-10T12:28:13.906110+00:00"
+}
