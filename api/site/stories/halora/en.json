@@ -178,8 +178,8 @@
       "image": "hl-live.webp",
       "w": 1600,
       "h": 1000,
-      "title": "The operations hub",
-      "text": "Today's calls, their results, the amounts promised and today's queue, on one screen."
+      "title": "The live room",
+      "text": "Calls in progress, the queue and the results, with a handover note when a customer is passed to a person."
      },
      {
       "image": "hl-call.webp",
@@ -694,5 +694,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-11T00:58:34.275512+00:00"
+ "updated_at": "2026-12-11T01:05:56.071996+00:00"
 }
