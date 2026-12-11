@@ -178,15 +178,15 @@
       "image": "hl-live.webp",
       "w": 1600,
       "h": 1000,
-      "title": "The live room",
-      "text": "Calls in progress, the queue and the results, with a handover note when a customer is passed to a person."
+      "title": "The operations hub",
+      "text": "Today's calls, their results, the amounts promised and today's queue, on one screen."
      },
      {
       "image": "hl-call.webp",
-      "w": 832,
+      "w": 560,
       "h": 1216,
       "title": "Every call written down",
-      "text": "The conversation line by line and the result that was recorded."
+      "text": "The conversation line by line, the tools the agent used and the result that was recorded."
      },
      {
       "image": "hl-types.webp",
@@ -203,7 +203,7 @@
       "text": "A number on the list is not called."
      }
     ],
-    "note": "The pictures come from the demo, with invented people and numbers."
+    "note": "The pictures come from the system itself with demo data: invented people and numbers, simulated calls."
    }
   },
   {
@@ -694,5 +694,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-10T15:10:09.149982+00:00"
+ "updated_at": "2026-12-11T00:58:34.275512+00:00"
 }
