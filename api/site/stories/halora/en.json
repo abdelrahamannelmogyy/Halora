@@ -2,10 +2,10 @@
  "slug": "halora",
  "lang": "en",
  "dir": "ltr",
- "title": "Halora: every call planned, heard and recorded",
+ "title": "Tarhibo: every call planned, heard and recorded",
  "description": "A call center platform with a voice agent that speaks Gulf Arabic. It runs as a simulation today.",
  "theme": {
-  "name": "Halora petrol and saffron",
+  "name": "Tarhibo petrol and saffron",
   "background": "#071c21",
   "gold": "#ebb54d",
   "text": "#f2f4ef",
@@ -21,7 +21,7 @@
    "ring": null,
    "ring_label": null,
    "heading": "Every call planned, heard and recorded.",
-   "body": "Halora is a call center platform. A voice agent that speaks Gulf Arabic makes the calls, and Halora decides who to call, keeps the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
+   "body": "Tarhibo is a call center platform. A voice agent that speaks Gulf Arabic makes the calls, and Tarhibo decides who to call, keeps the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
    "scroll": [
     0.0,
     0.12
@@ -248,7 +248,7 @@
    "data": {
     "items": [
      {
-      "text": "Halora runs as a simulation today. No real phone call has been made yet; real calls are the next step."
+      "text": "Tarhibo runs as a simulation today. No real phone call has been made yet; real calls are the next step."
      },
      {
       "text": "The voice and language models are external services. I integrated them; I did not build the AI model."
@@ -327,7 +327,7 @@
    "data": {
     "links": [
      {
-      "href": "mailto:Abdelrahmannelmogyy22@gmail.com?subject=Halora",
+      "href": "mailto:Abdelrahmannelmogyy22@gmail.com?subject=Tarhibo",
       "label": "By email"
      },
      {
@@ -345,7 +345,7 @@
    "ring": null,
    "ring_label": null,
    "heading": "Every call planned, heard and recorded.",
-   "body": "Halora is a call center platform. A voice agent that speaks Gulf Arabic makes the calls, and Halora decides who to call, keeps the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
+   "body": "Tarhibo is a call center platform. A voice agent that speaks Gulf Arabic makes the calls, and Tarhibo decides who to call, keeps the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
    "scroll": [
     0.0,
     0.12
@@ -694,5 +694,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-11T01:05:56.071996+00:00"
+ "updated_at": "2026-12-13T14:22:44.793478+00:00"
 }

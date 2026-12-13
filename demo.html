@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Halora demo (sample data)</title>
-<meta name="description" content="Halora live demo. Sample data only: no real customers, no real phone numbers, no real calls. Nothing is sent.">
+<title>Tarhibo demo (sample data)</title>
+<meta name="description" content="Tarhibo live demo. Sample data only: no real customers, no real phone numbers, no real calls. Nothing is sent.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg">
 <style>
-/* Halora demo. One file, no network requests, sample data only. The look follows the real app: light aurora background, glass cards, sky and teal accents. */
+/* Tarhibo demo. One file, no network requests, sample data only. The look follows the real app: light aurora background, glass cards, sky and teal accents. */
 @font-face{font-family:"Inter";src:url("inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Readex Pro";src:url("readex-pro-arabic-wght-normal.woff2") format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 :root{--ink:#1a2540;--ink2:#445069;--ink3:#7a879b;--line:rgba(26,37,64,.10);--glass:rgba(255,255,255,.66);--solid:#fff;
@@ -116,7 +116,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:las
 <body>
 <div class="app">
   <aside class="side" id="side">
-    <div class="brand"><img src="logo.svg" alt="" width="32" height="32">Halora <small>DEMO</small></div>
+    <div class="brand"><img src="logo.svg" alt="" width="32" height="32">Tarhibo <small>DEMO</small></div>
     <div id="navs"></div>
     <div class="foot">
       <button class="btn p sm" id="tourStart" type="button">Take the 2-minute tour</button>
@@ -329,7 +329,7 @@ function paint(){var keep=PAGE==="types"||PAGE==="inbound"||PAGE==="billing"||(d
 
 /* ---------- drawer with the conversation ---------- */
 function findCall(id){return S.active.filter(function(c){return c.id===id})[0]||S.done.filter(function(c){return c.id===id})[0]}
-function lineHtml(ln,anim){var a=anim?" anim":"";return ln[0]==="tool"?'<div class="tool'+a+'">'+esc(ln[1])+'</div>':'<div class="msg '+ln[0]+a+'"><div class="w">'+(ln[0]==="agent"?"Halora agent":"Customer")+'</div><div class="a" lang="ar">'+esc(ln[1])+'</div><div class="e">'+esc(ln[2])+'</div></div>'}
+function lineHtml(ln,anim){var a=anim?" anim":"";return ln[0]==="tool"?'<div class="tool'+a+'">'+esc(ln[1])+'</div>':'<div class="msg '+ln[0]+a+'"><div class="w">'+(ln[0]==="agent"?"Tarhibo agent":"Customer")+'</div><div class="a" lang="ar">'+esc(ln[1])+'</div><div class="e">'+esc(ln[2])+'</div></div>'}
 function drawer(id,keep){var c=findCall(id),d=$("#drawer");if(!c){closeDrawer();return}S.open=id;
   var sc=SCRIPTS[c.path],live=c.state!==undefined,lines=sc?(live?sc.lines.slice(0,c.shown):sc.lines):[],body=d.querySelector(".body"),at=body?body.scrollTop:0;
   d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><header><div class="t"><h3>'+esc(c.name)+'</h3>'+(live?pill(c.state==="talk"?"In a call":"Ringing",c.state==="talk"?"ok":"warn"):pill(c.out,c.tone))+pill("Simulated","sim")+'</div><div class="note">'+esc(TYPES[c.type].t)+' at '+esc(TYPES[c.type].org)+' · •••'+c.tail+(live?"":" · finished "+c.time)+'</div></header><div class="body">'+
@@ -379,7 +379,7 @@ render();
     {run:function(){go("inbound");setTimeout(function(){incoming("known")},500)},sel:"#inSteps",k:"Incoming calls",t:"A customer calls you",x:"The caller is recognised by number, inside one organization only, and the right script is chosen. An unknown caller gets no account details.",wait:700,long:1.3},
     {run:function(){go("dnc")},sel:"#dncAdd",k:"Consent",t:"Do not call means do not call",x:"Add a number and its waiting call is cancelled at once. A customer who asks during a call is added by the agent.",then:function(){var b=$("#dncBtn");b&&b.click()}},
     {run:function(){go("billing")},sel:"#billUse",k:"Plans",t:"Usage against a plan",x:"Minutes are counted per organization. When a plan's minutes run out, calling stops or extra minutes are billed. Simulated calls are never billed."},
-    {end:true,k:"That is Halora",t:"A call center platform around an AI voice agent",x:"I built the platform: planning, rules, live room, records, API and billing. The voice and language models are external services that plug in. Every call here is simulated. Explore on your own."}
+    {end:true,k:"That is Tarhibo",t:"A call center platform around an AI voice agent",x:"I built the platform: planning, rules, live room, records, API and billing. The voice and language models are external services that plug in. Every call here is simulated. Explore on your own."}
   ];
   function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
   function vis(sel){var n=$(sel);return n&&n.getBoundingClientRect().height>0?n:null}
