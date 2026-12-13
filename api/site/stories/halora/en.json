@@ -2,7 +2,7 @@
  "slug": "halora",
  "lang": "en",
  "dir": "ltr",
- "title": "Tarhibo: every call planned, heard and recorded",
+ "title": "Tarhibo: every “hello” has a plan, a listener and a record",
  "description": "A call center platform with a voice agent that speaks Gulf Arabic. It runs as a simulation today.",
  "theme": {
   "name": "Tarhibo petrol and saffron",
@@ -10,8 +10,8 @@
   "gold": "#ebb54d",
   "text": "#f2f4ef",
   "muted": "#a9c2bf",
-  "font_ar": "\"Readex Pro\", \"Segoe UI\", Tahoma, sans-serif",
-  "font_en": "\"Inter\", \"Segoe UI\", Arial, sans-serif",
+  "font_ar": "\"Mada\", \"Segoe UI\", Tahoma, sans-serif",
+  "font_en": "\"Mada\", \"Segoe UI\", Arial, sans-serif",
   "bloom": 0.8
  },
  "sections": [
@@ -20,8 +20,8 @@
    "kind": "hero",
    "ring": null,
    "ring_label": null,
-   "heading": "Every call planned, heard and recorded.",
-   "body": "Tarhibo is a call center platform. A voice agent that speaks Gulf Arabic makes the calls, and Tarhibo decides who to call, keeps the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
+   "heading": "Every “hello”\nhas a plan,\na listener\nand a record.",
+   "body": "Tarhibo is a call center platform. It puts the morning's list in order and hands it to a voice agent that speaks Gulf Arabic, keeps to the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
    "scroll": [
     0.0,
     0.12
@@ -472,8 +472,8 @@
    "kind": "hero",
    "ring": null,
    "ring_label": null,
-   "heading": "Every call planned, heard and recorded.",
-   "body": "Tarhibo is a call center platform. A voice agent that speaks Gulf Arabic makes the calls, and Tarhibo decides who to call, keeps the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
+   "heading": "Every “hello”\nhas a plan,\na listener\nand a record.",
+   "body": "Tarhibo is a call center platform. It puts the morning's list in order and hands it to a voice agent that speaks Gulf Arabic, keeps to the rules and writes down what was agreed. I built the platform; the voice and language models are external services.",
    "scroll": [
     0.0,
     0.12
@@ -838,5 +838,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-13T18:27:33.209705+00:00"
+ "updated_at": "2026-12-13T21:16:53.939218+00:00"
 }
